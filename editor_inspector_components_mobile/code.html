@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Inspector Components (Mobile) — Forma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-purple': '#7357E8',
+        'charcoal': '#171717',
+        'soft-grey': '#F3F4F6',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5A3BCE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7357E8',
+        'light-on-primary-container': '#F9F3FF',
+        'light-secondary': '#605692',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7BBFF',
+        'light-on-secondary-container': '#524884',
+        'light-tertiary': '#864800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95D00',
+        'light-on-tertiary-container': '#FFF3ED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171717',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EAE7E7',
+        'light-surface-container-high': '#E5E2E1',
+        'light-surface-container-highest': '#DCD9D9',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#E6DFF3',
+        'light-on-surface-variant': '#484554',
+        'light-outline': '#797586',
+        'light-outline-variant': '#D4D4D8',
+        'light-inverse-surface': '#171717',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#CABEFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#31009A',
+        'dark-primary-container': '#7357E8',
+        'dark-on-primary-container': '#F9F3FF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322761',
+        'dark-secondary-container': '#483E79',
+        'dark-on-secondary-container': '#B8ACF0',
+        'dark-tertiary': '#FFB77A',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#A95D00',
+        'dark-on-tertiary-container': '#FFF3ED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171717',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#171717',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#2A2A2A',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-surface-container-highest': '#383838',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#484554',
+        'dark-on-surface-variant': '#C9C4D7',
+        'dark-outline': '#938EA0',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#171717',
+        'dark-inverse-primary': '#6142D5',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .checkerboard {
+      background-image: linear-gradient(45deg, #E5E2E1 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E2E1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E2E1 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E2E1 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 h-14 bg-light-surface border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <a href="../design-editor-mobile/DesignEditorMobile.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Editor</span>
+      </a>
+      <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Inspector Kit</span>
+      <a href="../editor-tools/EditorTools.html" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface">Desktop</a>
+    </header>
+
+    <!-- Jump Pills -->
+    <nav aria-label="Component sections" class="sticky top-14 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center gap-gutter-xs overflow-x-auto">
+      <a href="#m-layers" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Layers</a>
+      <a href="#m-position" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Position</a>
+      <a href="#m-nudge" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Nudge</a>
+      <a href="#m-stroke" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Stroke</a>
+      <a href="#m-image-tool" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Image Tools</a>
+      <a href="#m-format" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Format</a>
+      <a href="#m-font-size" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Font Size</a>
+      <a href="#m-transparency" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Transparency</a>
+      <a href="#m-advanced" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Advanced</a>
+      <a href="#m-shape" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Shape</a>
+    </nav>
+
+    <main class="flex-1 p-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- 1. LAYERS SHEET -->
+      <section id="m-layers" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <button type="button" id="m-layer-select-btn" class="font-label text-label-md text-light-primary">Select</button>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Layers</h2>
+          <button type="button" aria-label="Close layers" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs">
+          <button type="button" data-layer-tab="all" class="m-layer-tab py-gutter-xs rounded-full bg-light-surface text-light-on-surface font-label text-label-md shadow-sm">All</button>
+          <button type="button" data-layer-tab="overlap" class="m-layer-tab py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">Overlapping</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div data-layer-row class="m-layer-card h-14 px-gutter-md rounded-lg bg-light-surface-container-low border-2 border-accent-purple flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <span class="font-headline text-label-lg text-light-on-surface truncate">Q1 Hardware Drop</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">visibility</span>
+          </div>
+          <div data-layer-row class="m-layer-card h-14 px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <img src="images/image_1.png" alt="Hero product photo" class="w-16 h-9 rounded object-cover border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">visibility</span>
+          </div>
+          <div data-layer-row class="m-layer-card h-14 px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <span class="w-16 h-8 rounded bg-accent-purple border border-light-outline-variant"></span>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">lock_open</span>
+          </div>
+          <div data-layer-row class="m-layer-card h-14 px-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <span class="w-16 h-8 rounded bg-charcoal border border-light-outline-variant"></span>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">lock</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. POSITION SHEET -->
+      <section id="m-position" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <span class="w-8"></span>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Position</h2>
+          <button type="button" aria-label="Confirm position" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </button>
+        </div>
+
+        <div id="m-pos-align-panel" class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_top</span>
+            <span>Top</span>
+          </button>
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_left</span>
+            <span>Left</span>
+          </button>
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_center</span>
+            <span>Middle</span>
+          </button>
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_center</span>
+            <span>Center</span>
+          </button>
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_bottom</span>
+            <span>Bottom</span>
+          </button>
+          <button type="button" class="pos-align-btn h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface hover:border-accent-purple">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_right</span>
+            <span>Right</span>
+          </button>
+        </div>
+
+        <div id="m-pos-arrange-panel" hidden class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flip_to_front</span>
+            <span>Forward</span>
+          </button>
+          <button type="button" class="h-11 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flip_to_back</span>
+            <span>Backward</span>
+          </button>
+        </div>
+
+        <div id="m-pos-adv-panel" hidden class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">X (px)</span>
+            <input type="number" value="120" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Y (px)</span>
+            <input type="number" value="240" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Rotate</span>
+            <input type="text" value="0°" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-center gap-gutter-sm pt-gutter-xs">
+          <button type="button" data-pos-tab="arrange" class="m-pos-tab px-gutter-lg py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant">Arrange</button>
+          <button type="button" data-pos-tab="align" class="m-pos-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">Align</button>
+          <button type="button" data-pos-tab="adv" class="m-pos-tab px-gutter-lg py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant">Advanced</button>
+        </div>
+      </section>
+
+      <!-- 3. NUDGE BAR -->
+      <section id="m-nudge" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Nudge</h2>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="m-nudge-coords" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">X: 120 · Y: 240</span>
+            <button type="button" id="m-nudge-step-btn" class="px-gutter-sm py-0.5 rounded bg-light-surface-variant text-light-primary font-mono text-mono-sm">1px</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-dx="-1" data-dy="0" aria-label="Nudge left" class="m-nudge-btn h-12 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-accent-purple active:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <button type="button" data-dx="0" data-dy="-1" aria-label="Nudge up" class="m-nudge-btn h-12 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-accent-purple active:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+          </button>
+          <button type="button" data-dx="0" data-dy="1" aria-label="Nudge down" class="m-nudge-btn h-12 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-accent-purple active:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+          </button>
+          <button type="button" data-dx="1" data-dy="0" aria-label="Nudge right" class="m-nudge-btn h-12 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-accent-purple active:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="flex flex-col items-center text-light-on-surface-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+              <span>Layers</span>
+            </span>
+            <span class="flex flex-col items-center text-light-on-surface-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flip_to_front</span>
+              <span>Position</span>
+            </span>
+            <span class="flex flex-col items-center px-gutter-md py-gutter-xs rounded-lg bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_with</span>
+              <span>Nudge</span>
+            </span>
+          </div>
+          <button type="button" aria-label="Done nudging" class="w-10 h-10 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. STROKE -->
+      <section id="m-stroke" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Stroke &amp; Corners</h2>
+          <span id="m-stroke-readout" class="font-mono text-mono-sm text-light-primary tabular-nums">3px · Solid</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-stroke="None" class="m-stroke-style h-11 rounded-lg border border-light-outline-variant flex items-center justify-center font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+          </button>
+          <button type="button" data-stroke="Solid" class="m-stroke-style h-11 rounded-lg border-2 border-accent-purple bg-light-surface-variant/30 flex items-center justify-center">
+            <span class="w-6 h-0.5 bg-charcoal rounded-full"></span>
+          </button>
+          <button type="button" data-stroke="Dashed" class="m-stroke-style h-11 rounded-lg border border-light-outline-variant flex items-center justify-center">
+            <span class="w-6 border-t-2 border-dashed border-charcoal"></span>
+          </button>
+          <button type="button" data-stroke="Dotted" class="m-stroke-style h-11 rounded-lg border border-light-outline-variant flex items-center justify-center">
+            <span class="w-6 border-t-2 border-dotted border-charcoal"></span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Stroke Weight</span>
+            <span id="m-stroke-w-val" class="px-gutter-sm py-0.5 rounded border border-light-outline-variant font-mono text-mono-sm tabular-nums">3</span>
+          </div>
+          <input type="range" id="m-stroke-w" min="0" max="24" value="3" class="w-full accent-accent-purple">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Corner Rounding</span>
+            <span id="m-stroke-r-val" class="px-gutter-sm py-0.5 rounded border border-light-outline-variant font-mono text-mono-sm tabular-nums">12</span>
+          </div>
+          <input type="range" id="m-stroke-r" min="0" max="48" value="12" class="w-full accent-accent-purple">
+        </label>
+      </section>
+
+      <!-- 5. IMAGE TOOLS -->
+      <section id="m-image-tool" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <span class="w-8"></span>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Image Tools</h2>
+          <button type="button" aria-label="Confirm image tool" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </button>
+        </div>
+
+        <div class="flex items-start gap-gutter-md overflow-x-auto pb-gutter-xs">
+          <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs w-20">
+            <span class="relative w-16 h-16 rounded-full bg-light-surface-variant border border-accent-purple flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">layers</span>
+              <span class="absolute -top-1 right-0 px-gutter-xs py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">New</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface text-center">Smart Layers</span>
+          </button>
+
+          <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs w-20">
+            <span class="relative w-16 h-16 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface" aria-hidden="true">auto_fix_high</span>
+              <span class="absolute -top-1 right-0 px-gutter-xs py-0.5 rounded-full bg-charcoal text-light-on-primary font-label text-label-sm">Pro</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface text-center">AI Edit</span>
+          </button>
+
+          <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs w-20">
+            <span class="relative w-16 h-16 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface" aria-hidden="true">hd</span>
+              <span class="absolute -top-1 right-0 px-gutter-xs py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">New</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface text-center">Upscale</span>
+          </button>
+
+          <button type="button" class="shrink-0 flex flex-col items-center gap-gutter-xs w-20">
+            <span class="relative w-16 h-16 rounded-full checkerboard border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-charcoal" aria-hidden="true">content_cut</span>
+              <span class="absolute -top-1 right-0 px-gutter-xs py-0.5 rounded-full bg-charcoal text-light-on-primary font-label text-label-sm">Pro</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface text-center">BG Remover</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. FORMAT -->
+      <section id="m-format" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <span class="w-8"></span>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Format</h2>
+          <button type="button" aria-label="Confirm formatting" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-xs">
+          <button type="button" aria-pressed="false" class="m-fmt-btn h-11 rounded-lg border border-light-outline-variant font-headline text-title-md text-light-on-surface-variant">B</button>
+          <button type="button" aria-pressed="false" class="m-fmt-btn h-11 rounded-lg border border-light-outline-variant font-body italic text-title-md text-light-on-surface-variant">I</button>
+          <button type="button" aria-pressed="true" class="m-fmt-btn h-11 rounded-lg border-2 border-accent-purple bg-light-surface-variant/30 font-label text-title-md text-light-primary underline">U</button>
+          <button type="button" aria-pressed="false" class="m-fmt-btn h-11 rounded-lg border border-light-outline-variant font-label text-title-md text-light-on-surface line-through">S</button>
+          <button type="button" aria-pressed="false" class="m-fmt-btn h-11 rounded-lg border border-light-outline-variant font-label text-label-lg text-light-on-surface">aA</button>
+        </div>
+
+        <div class="grid grid-cols-4 p-gutter-xs rounded-lg bg-light-surface-container-low gap-gutter-xs">
+          <button type="button" aria-label="Align left" class="m-align-btn h-10 rounded flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_left</span>
+          </button>
+          <button type="button" aria-label="Align center" class="m-align-btn h-10 rounded flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_center</span>
+          </button>
+          <button type="button" aria-label="Align right" class="m-align-btn h-10 rounded bg-light-surface shadow-sm flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_right</span>
+          </button>
+          <button type="button" aria-label="Justify" class="m-align-btn h-10 rounded flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_justify</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" aria-label="Bulleted list" class="h-11 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_bulleted</span>
+          </button>
+          <button type="button" aria-label="Numbered list" class="h-11 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_numbered</span>
+          </button>
+          <button type="button" aria-label="More formatting" class="h-11 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. FONT SIZE (SLIDER) -->
+      <section id="m-font-size" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Font Size</h2>
+          <span id="m-fs-badge" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">42 pt</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="m-fs-dec" aria-label="Decrease font size" class="w-10 h-10 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+          </button>
+          <input type="range" id="m-fs-slider" min="8" max="144" value="42" class="flex-1 accent-accent-purple">
+          <button type="button" id="m-fs-inc" aria-label="Increase font size" class="w-10 h-10 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-xs">
+          <button type="button" data-fs="14" class="m-fs-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">14</button>
+          <button type="button" data-fs="24" class="m-fs-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">24</button>
+          <button type="button" data-fs="42" class="m-fs-chip py-gutter-xs rounded border border-accent-purple bg-light-surface-variant font-mono text-mono-sm text-light-primary">42</button>
+          <button type="button" data-fs="64" class="m-fs-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">64</button>
+          <button type="button" data-fs="96" class="m-fs-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">96</button>
+        </div>
+      </section>
+
+      <!-- 8. TRANSPARENCY (SLIDER) -->
+      <section id="m-transparency" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Transparency</h2>
+          <span id="m-op-badge" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">85%</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-lg checkerboard border border-light-outline-variant overflow-hidden shrink-0">
+            <div id="m-op-swatch" class="w-full h-full bg-accent-purple" style="opacity: 0.85;"></div>
+          </div>
+          <input type="range" id="m-op-slider" min="0" max="100" value="85" class="flex-1 accent-accent-purple">
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <button type="button" data-op="25" class="m-op-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">25%</button>
+          <button type="button" data-op="50" class="m-op-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">50%</button>
+          <button type="button" data-op="75" class="m-op-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">75%</button>
+          <button type="button" data-op="100" class="m-op-chip py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">100%</button>
+        </div>
+      </section>
+
+      <!-- 9. ADVANCED SETTINGS -->
+      <section id="m-advanced" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <span class="w-8"></span>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Advanced settings</h2>
+          <button type="button" aria-label="Confirm advanced settings" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </button>
+        </div>
+
+        <span class="font-label text-label-lg text-light-on-surface">Spacing</span>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface">Letter spacing</span>
+            <span id="m-ls-val" class="w-14 py-gutter-xs text-center rounded-lg border border-light-outline-variant font-mono text-mono-sm tabular-nums">0</span>
+          </div>
+          <input type="range" id="m-ls-slider" min="-50" max="200" value="0" class="w-full accent-accent-purple">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface">Line spacing</span>
+            <span id="m-lh-val" class="w-14 py-gutter-xs text-center rounded-lg border border-light-outline-variant font-mono text-mono-sm tabular-nums">1.4</span>
+          </div>
+          <input type="range" id="m-lh-slider" min="0.8" max="2.5" step="0.1" value="1.4" class="w-full accent-accent-purple">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md text-light-on-surface">Anchor text box</span>
+          <div class="grid grid-cols-3 p-gutter-xs rounded-lg bg-light-surface-container-low gap-gutter-xs">
+            <button type="button" aria-label="Anchor top" class="h-10 rounded bg-light-surface shadow-sm flex items-center justify-center text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vertical_align_top</span>
+            </button>
+            <button type="button" aria-label="Anchor middle" class="h-10 rounded flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vertical_align_center</span>
+            </button>
+            <button type="button" aria-label="Anchor bottom" class="h-10 rounded flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vertical_align_bottom</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between py-gutter-xs cursor-pointer">
+          <span class="font-label text-label-lg text-light-on-surface">Turn on kerning</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+        </label>
+
+        <button type="button" class="w-full h-11 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Change all</button>
+      </section>
+
+      <!-- 10. SHAPE PICKER -->
+      <section id="m-shape" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Shape</h2>
+          <span id="m-shape-selected" class="font-label text-label-sm text-light-primary">Rounded Rect</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-shape="Rectangle" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">crop_square</span>
+          </button>
+          <button type="button" data-shape="Rounded Rect" class="m-shape-btn h-14 rounded-lg border-2 border-accent-purple bg-light-surface-variant/30 flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rounded_corner</span>
+          </button>
+          <button type="button" data-shape="Circle" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" data-shape="Triangle" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">change_history</span>
+          </button>
+          <button type="button" data-shape="Star" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-shape="Hexagon" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hexagon</span>
+          </button>
+          <button type="button" data-shape="Arrow" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">east</span>
+          </button>
+          <button type="button" data-shape="Line" class="m-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">horizontal_rule</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Layers selection
+      document.querySelectorAll('.m-layer-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.m-layer-card').forEach(function (c) {
+            c.classList.remove('border-2', 'border-accent-purple');
+            c.classList.add('border', 'border-light-outline-variant');
+          });
+          card.classList.remove('border', 'border-light-outline-variant');
+          card.classList.add('border-2', 'border-accent-purple');
+        });
+      });
+
+      // Position tabs
+      var alignP = document.getElementById('m-pos-align-panel');
+      var arrP = document.getElementById('m-pos-arrange-panel');
+      var advP = document.getElementById('m-pos-adv-panel');
+      document.querySelectorAll('.m-pos-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-pos-tab');
+          alignP.hidden = mode !== 'align';
+          arrP.hidden = mode !== 'arrange';
+          advP.hidden = mode !== 'adv';
+          document.querySelectorAll('.m-pos-tab').forEach(function (t) {
+            t.className = 'm-pos-tab px-gutter-lg py-gutter-xs rounded-full font-label text-label-md text-light-on-surface-variant';
+          });
+          tab.className = 'm-pos-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md';
+        });
+      });
+
+      // Nudge
+      var nx = 120, ny = 240, step = 1;
+      var coordsEl = document.getElementById('m-nudge-coords');
+      var stepBtn = document.getElementById('m-nudge-step-btn');
+      stepBtn.addEventListener('click', function () {
+        step = step === 1 ? 10 : 1;
+        stepBtn.textContent = step + 'px';
+      });
+      document.querySelectorAll('.m-nudge-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          nx += parseInt(btn.getAttribute('data-dx'), 10) * step;
+          ny += parseInt(btn.getAttribute('data-dy'), 10) * step;
+          coordsEl.textContent = 'X: ' + nx + ' · Y: ' + ny;
+        });
+      });
+
+      // Stroke
+      var strokeW = document.getElementById('m-stroke-w');
+      var strokeWVal = document.getElementById('m-stroke-w-val');
+      var strokeR = document.getElementById('m-stroke-r');
+      var strokeRVal = document.getElementById('m-stroke-r-val');
+      var strokeReadout = document.getElementById('m-stroke-readout');
+      var activeStroke = 'Solid';
+      function updateStroke() {
+        strokeWVal.textContent = strokeW.value;
+        strokeRVal.textContent = strokeR.value;
+        strokeReadout.textContent = strokeW.value + 'px · ' + activeStroke;
+      }
+      strokeW.addEventListener('input', updateStroke);
+      strokeR.addEventListener('input', updateStroke);
+      document.querySelectorAll('.m-stroke-style').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeStroke = b.getAttribute('data-stroke');
+          document.querySelectorAll('.m-stroke-style').forEach(function (x) {
+            x.className = 'm-stroke-style h-11 rounded-lg border border-light-outline-variant flex items-center justify-center';
+          });
+          b.className = 'm-stroke-style h-11 rounded-lg border-2 border-accent-purple bg-light-surface-variant/30 flex items-center justify-center';
+          updateStroke();
+        });
+      });
+
+      // Font size slider
+      var fsSlider = document.getElementById('m-fs-slider');
+      var fsBadge = document.getElementById('m-fs-badge');
+      function setFs(val) {
+        val = Math.max(8, Math.min(144, val));
+        fsSlider.value = val;
+        fsBadge.textContent = val + ' pt';
+      }
+      fsSlider.addEventListener('input', function () { setFs(parseInt(fsSlider.value, 10)); });
+      document.getElementById('m-fs-dec').addEventListener('click', function () { setFs(parseInt(fsSlider.value, 10) - 2); });
+      document.getElementById('m-fs-inc').addEventListener('click', function () { setFs(parseInt(fsSlider.value, 10) + 2); });
+      document.querySelectorAll('.m-fs-chip').forEach(function (c) {
+        c.addEventListener('click', function () { setFs(parseInt(c.getAttribute('data-fs'), 10)); });
+      });
+
+      // Transparency slider
+      var opSlider = document.getElementById('m-op-slider');
+      var opBadge = document.getElementById('m-op-badge');
+      var opSwatch = document.getElementById('m-op-swatch');
+      function setOp(val) {
+        opSlider.value = val;
+        opBadge.textContent = val + '%';
+        opSwatch.style.opacity = (val / 100).toFixed(2);
+      }
+      opSlider.addEventListener('input', function () { setOp(parseInt(opSlider.value, 10)); });
+      document.querySelectorAll('.m-op-chip').forEach(function (c) {
+        c.addEventListener('click', function () { setOp(parseInt(c.getAttribute('data-op'), 10)); });
+      });
+
+      // Advanced settings sliders
+      var lsSlider = document.getElementById('m-ls-slider');
+      var lsVal = document.getElementById('m-ls-val');
+      lsSlider.addEventListener('input', function () { lsVal.textContent = lsSlider.value; });
+      var lhSlider = document.getElementById('m-lh-slider');
+      var lhVal = document.getElementById('m-lh-val');
+      lhSlider.addEventListener('input', function () { lhVal.textContent = lhSlider.value; });
+
+      // Shape picker
+      var shapeLabel = document.getElementById('m-shape-selected');
+      document.querySelectorAll('.m-shape-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          shapeLabel.textContent = btn.getAttribute('data-shape');
+          document.querySelectorAll('.m-shape-btn').forEach(function (b) {
+            b.className = 'm-shape-btn h-14 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface';
+          });
+          btn.className = 'm-shape-btn h-14 rounded-lg border-2 border-accent-purple bg-light-surface-variant/30 flex items-center justify-center text-light-primary';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Editor — Forma Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-purple': '#7357E8',
+        'charcoal': '#171717',
+        'soft-grey': '#F3F4F6',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5A3BCE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7357E8',
+        'light-on-primary-container': '#F9F3FF',
+        'light-secondary': '#605692',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7BBFF',
+        'light-on-secondary-container': '#524884',
+        'light-tertiary': '#864800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95D00',
+        'light-on-tertiary-container': '#FFF3ED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171717',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EAE7E7',
+        'light-surface-container-high': '#E5E2E1',
+        'light-surface-container-highest': '#DCD9D9',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#E6DFF3',
+        'light-on-surface-variant': '#484554',
+        'light-outline': '#797586',
+        'light-outline-variant': '#D4D4D8',
+        'light-inverse-surface': '#171717',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#CABEFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#31009A',
+        'dark-primary-container': '#7357E8',
+        'dark-on-primary-container': '#F9F3FF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322761',
+        'dark-secondary-container': '#483E79',
+        'dark-on-secondary-container': '#B8ACF0',
+        'dark-tertiary': '#FFB77A',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#A95D00',
+        'dark-on-tertiary-container': '#FFF3ED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171717',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#171717',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#2A2A2A',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-surface-container-highest': '#383838',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#484554',
+        'dark-on-surface-variant': '#C9C4D7',
+        'dark-outline': '#938EA0',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#171717',
+        'dark-inverse-primary': '#6142D5',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .canvas-dot-grid {
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased select-none">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Compact Top Toolbar -->
+    <header class="h-12 bg-light-surface border-b border-light-outline-variant px-gutter-md flex items-center justify-between gap-gutter-md z-30 shrink-0">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to dashboard" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="h-5 w-px bg-light-outline-variant"></div>
+        <input id="project-title-input" type="text" value="Q1 Product Launch" aria-label="Design name" class="font-title text-title-md text-light-on-surface bg-transparent border border-transparent rounded px-gutter-sm py-gutter-xs hover:border-light-outline-variant focus:border-accent-purple focus:bg-light-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple w-44 sm:w-56 truncate">
+        <span id="autosave-status" class="hidden md:inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">cloud_done</span>
+          <span>Saved</span>
+        </span>
+      </div>
+
+      <!-- Undo / Redo / Zoom -->
+      <div class="flex items-center gap-gutter-xs">
+        <button id="undo-btn" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface disabled:opacity-40">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+        </button>
+        <button id="redo-btn" type="button" aria-label="Redo" title="Redo" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface disabled:opacity-40">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span>
+        </button>
+        <div class="hidden sm:block h-5 w-px bg-light-outline-variant mx-gutter-xs"></div>
+        <select id="zoom-select" aria-label="Canvas zoom" class="hidden sm:block px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-accent-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple">
+          <option value="0.75">75%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.25">125%</option>
+        </select>
+        <button id="resize-btn" type="button" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:border-accent-purple">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">aspect_ratio</span>
+          <span id="resize-btn-label" class="tabular-nums">1080×1080</span>
+        </button>
+      </div>
+
+      <!-- Share & Export -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="share-btn" type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+          <span data-design-text-token="label-md">Share</span>
+        </button>
+        <button id="open-export-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Editor Body -->
+    <div class="flex-1 flex min-h-0 relative">
+
+      <!-- B. Left Tool Rail -->
+      <aside aria-label="Editor tools" class="w-16 bg-light-surface border-r border-light-outline-variant flex flex-col items-center py-gutter-sm gap-gutter-xs shrink-0 z-20">
+        <button type="button" data-tool="select" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_selector_tool</span>
+          <span class="font-label text-label-sm">Select</span>
+        </button>
+        <button type="button" data-tool="text" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs bg-light-surface-variant text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">title</span>
+          <span class="font-label text-label-sm">Text</span>
+        </button>
+        <button type="button" data-tool="elements" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shapes</span>
+          <span class="font-label text-label-sm">Elements</span>
+        </button>
+        <button type="button" data-tool="uploads" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
+          <span class="font-label text-label-sm">Uploads</span>
+        </button>
+        <button type="button" data-tool="frames" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">crop_free</span>
+          <span class="font-label text-label-sm">Frames</span>
+        </button>
+        <button type="button" data-tool="background" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_color_fill</span>
+          <span class="font-label text-label-sm">Bg</span>
+        </button>
+        <button type="button" data-tool="layers" class="tool-rail-btn w-14 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+          <span class="font-label text-label-sm">Layers</span>
+        </button>
+      </aside>
+
+      <!-- Collapsible Tool Drawer Panel -->
+      <section id="tool-panel" aria-label="Tool options" class="w-64 bg-light-surface border-r border-light-outline-variant flex flex-col shrink-0 z-10">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <h2 id="tool-panel-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Text</h2>
+          <button type="button" id="collapse-panel-btn" aria-label="Collapse panel" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <div id="tool-panel-body" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Populated dynamically by JS based on active tool -->
+        </div>
+      </section>
+
+      <!-- Center Workspace (Contextual Toolbar + Canvas + Pages) -->
+      <main class="flex-1 flex flex-col min-w-0">
+
+        <!-- D. Contextual Editing Toolbar -->
+        <div id="contextual-toolbar" aria-label="Object formatting" class="h-11 bg-light-surface border-b border-light-outline-variant px-gutter-lg flex items-center gap-gutter-sm overflow-x-auto shrink-0">
+          <!-- Populated dynamically by JS based on selected element -->
+        </div>
+
+        <!-- C. Canvas Workspace -->
+        <div id="canvas-viewport" class="flex-1 bg-light-surface-container-low canvas-dot-grid relative overflow-auto flex items-center justify-center p-gutter-xl">
+          <!-- Optional Rulers -->
+          <div id="ruler-top" hidden class="absolute top-0 inset-x-0 h-5 bg-light-surface border-b border-light-outline-variant flex items-center justify-around font-mono text-label-sm text-light-on-surface-variant pointer-events-none">
+            <span>0</span><span>270</span><span>540</span><span>810</span><span>1080 px</span>
+          </div>
+
+          <!-- Artboard -->
+          <div id="artboard-wrapper" class="relative transition-transform duration-state-change" style="transform: scale(1);">
+            <div id="artboard" class="relative w-[460px] h-[460px] bg-light-surface shadow-md border border-light-outline-variant overflow-hidden">
+              <!-- Smart Alignment Guides -->
+              <div id="guide-v" hidden class="absolute inset-y-0 left-1/2 w-px bg-accent-purple pointer-events-none z-40"></div>
+              <div id="guide-h" hidden class="absolute inset-x-0 top-1/2 h-px bg-accent-purple pointer-events-none z-40"></div>
+
+              <!-- Canvas Elements Rendered Here -->
+              <div id="canvas-elements" class="relative w-full h-full"></div>
+            </div>
+          </div>
+
+          <!-- Right-click Context Menu -->
+          <div id="context-menu" hidden class="fixed z-50 w-44 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg py-gutter-xs">
+            <button type="button" data-ctx="duplicate" class="w-full px-gutter-md py-gutter-xs text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low flex items-center justify-between">
+              <span>Duplicate</span><span class="font-mono text-label-sm text-light-on-surface-variant">⌘D</span>
+            </button>
+            <button type="button" data-ctx="forward" class="w-full px-gutter-md py-gutter-xs text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Bring Forward</button>
+            <button type="button" data-ctx="backward" class="w-full px-gutter-md py-gutter-xs text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Send Backward</button>
+            <button type="button" data-ctx="lock" class="w-full px-gutter-md py-gutter-xs text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Lock / Unlock</button>
+            <div class="my-gutter-xs border-t border-light-outline-variant"></div>
+            <button type="button" data-ctx="delete" class="w-full px-gutter-md py-gutter-xs text-left font-label text-label-md text-light-error hover:bg-light-error-container">Delete</button>
+          </div>
+        </div>
+
+        <!-- E. Bottom Pages Strip -->
+        <footer class="h-14 bg-light-surface border-t border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+          <div id="pages-strip" class="flex items-center gap-gutter-sm overflow-x-auto">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1080 × 1080 px</span>
+            <button type="button" id="add-page-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-accent-purple">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              <span>Add page</span>
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <dialog id="export-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="export-title" class="w-full max-w-md rounded-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="export-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Export Design</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Download a copy while keeping your editable project.</p>
+      </div>
+      <button type="button" id="close-export-btn" aria-label="Close dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface">File type</span>
+        <select id="export-format" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface">
+          <option value="PNG">PNG (High-quality image)</option>
+          <option value="JPG">JPG (Smaller file size)</option>
+          <option value="PDF">PDF (Print &amp; multi-page)</option>
+        </select>
+      </label>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Resolution</span>
+          <select id="export-scale" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+            <option value="1">1x (1080×1080)</option>
+            <option value="2" selected>2x (2160×2160)</option>
+            <option value="3">3x (3240×3240)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Pages</span>
+          <select id="export-pages" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface">
+            <option value="all">All pages</option>
+            <option value="current">Current page</option>
+          </select>
+        </label>
+      </div>
+      <label id="transparent-bg-row" class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" id="export-transparent" class="rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+        <span class="font-body text-body-md text-light-on-surface">Transparent background (PNG only)</span>
+      </label>
+      <div id="export-progress" hidden class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md text-accent-purple" aria-hidden="true">hourglass_top</span>
+        <span id="export-status-text">Rendering high-resolution export...</span>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg bg-light-surface-container-low border-t border-light-outline-variant">
+      <button type="button" id="cancel-export-btn" class="px-gutter-lg py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container">Cancel</button>
+      <button type="button" id="run-export-btn" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Download</button>
+    </footer>
+  </dialog>
+
+  <!-- Share & Permissions Modal -->
+  <dialog id="share-dialog" data-component-id="modal-dialog" data-component-type="modal" data-component-variant="dialog" class="w-full max-w-md rounded-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40">
+    <header class="flex items-center justify-between px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-title text-title-lg text-light-on-surface">Share &amp; Permissions</h2>
+      <button type="button" id="close-share-btn" aria-label="Close share dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <input type="email" id="share-invite-email" placeholder="Invite by email..." class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-accent-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple">
+        <select id="share-invite-role" aria-label="Invite permission" class="px-gutter-sm py-gutter-sm rounded bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface">
+          <option value="Can edit">Can edit</option>
+          <option value="Can comment">Can comment</option>
+          <option value="Can view">Can view</option>
+        </select>
+        <button type="button" id="share-invite-btn" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Invite</button>
+      </div>
+
+      <div id="share-members" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="images/image_1.png" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Alex Rivera (You)</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">alex.rivera@formastudio.co</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Owner</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm flex items-center justify-center">ML</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Maya Lin</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">maya@formastudio.co</p>
+            </div>
+          </div>
+          <select aria-label="Maya Lin role" class="px-gutter-sm py-gutter-xs rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+            <option selected>Can edit</option>
+            <option>Can comment</option>
+            <option>Can view</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <select id="share-link-access" aria-label="Link access" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+          <option>Anyone with the link</option>
+          <option>Studio workspace only</option>
+          <option>Restricted</option>
+        </select>
+        <button type="button" id="copy-share-link-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-accent-purple">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">link</span>
+          <span id="copy-share-link-label">Copy Link</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Resize Design Switcher Modal -->
+  <dialog id="resize-dialog" data-component-id="modal-dialog" data-component-type="modal" data-component-variant="dialog" class="w-full max-w-md rounded-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40">
+    <header class="flex items-center justify-between px-gutter-xl py-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-title text-title-lg text-light-on-surface">Resize Design</h2>
+      <button type="button" id="close-resize-btn" aria-label="Close resize dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Width (px)</span>
+          <input type="number" id="resize-w-input" value="1080" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Height (px)</span>
+          <input type="number" id="resize-h-input" value="1080" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+        </label>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Switch Format</span>
+        <button type="button" data-rw="1080" data-rh="1080" class="resize-preset px-gutter-md py-gutter-sm rounded-lg border border-accent-purple bg-light-surface-variant/30 flex items-center justify-between font-label text-label-md text-light-on-surface">
+          <span>Instagram Post</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1080 × 1080</span>
+        </button>
+        <button type="button" data-rw="1080" data-rh="1920" class="resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface hover:border-accent-purple">
+          <span>Instagram Story</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1080 × 1920</span>
+        </button>
+        <button type="button" data-rw="1280" data-rh="720" class="resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface hover:border-accent-purple">
+          <span>YouTube Thumbnail</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1280 × 720</span>
+        </button>
+        <button type="button" data-rw="1920" data-rh="1080" class="resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface hover:border-accent-purple">
+          <span>Presentation 16:9</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1920 × 1080</span>
+        </button>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-lg bg-light-surface-container-low border-t border-light-outline-variant">
+      <button type="button" id="copy-resize-btn" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface">Copy &amp; Resize</button>
+      <button type="button" id="apply-resize-btn" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Resize Design</button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="8b5963e0675d99a9===../../images/tpl_social_launch.jpg|||8b5963e0675d99a9===../../images/tpl_social_launch.jpg|||c55884bda16d34ce===../../images/tpl_editorial_poster.jpg|||7293c872d0a1fe7a===../../images/tpl_youtube_thumb.jpg|||23834e568a55a789===../../images/tpl_presentation.jpg">
+    (function () {
+      const BRAND_COLORS = ['#171717', '#7357E8', '#FFFFFF', '#F3F4F6', '#5A3BCE', '#CABEFF'];
+      let pages = [
+        {
+          id: 'p1',
+          name: 'Page 1',
+          bg: '#FFFFFF',
+          elements: [
+            { id: 'el1', type: 'shape', name: 'Accent Pill', x: 36, y: 34, w: 132, h: 30, rot: 0, fill: '#7357E8', radius: 16, opacity: 1, border: 0, locked: false, visible: true },
+            { id: 'el2', type: 'text', name: 'Badge Label', x: 48, y: 40, w: 108, h: 20, rot: 0, text: 'SPRING 2027', font: 'Geist Mono', size: 12, color: '#FFFFFF', bold: true, italic: false, underline: false, align: 'center', opacity: 1, locked: false, visible: true },
+            { id: 'el3', type: 'text', name: 'Main Heading', x: 36, y: 78, w: 320, h: 48, rot: 0, text: 'Sound, Refined.', font: 'Space Grotesk', size: 36, color: '#171717', bold: true, italic: false, underline: false, align: 'left', opacity: 1, locked: false, visible: true },
+            { id: 'el4', type: 'text', name: 'Subheading', x: 36, y: 126, w: 340, h: 24, rot: 0, text: 'Minimalist wireless audio crafted in travertine.', font: 'Geist', size: 14, color: '#484554', bold: false, italic: false, underline: false, align: 'left', opacity: 1, locked: false, visible: true },
+            { id: 'el5', type: 'image', name: 'Product Photo', x: 36, y: 170, w: 388, h: 254, rot: 0, src: 'https://lh3.googleusercontent.com/aida/ALJJyrDC7pmk5dwbL07wANlBTk-gSzA-iVSTRuwYOyv-XjPURjFpUTfXZSI7TZunduiEKbQ3SJJaTm9YZHocYukDWLQggPXG2ZWmmhFiT5sc5Qa0LUMY4_N036QAHhEvNwz7gR5Xfu10whxHKp_P-OqaJtrR6PZrGdyzlft_DnZgr2mBMDJELFesdbtVNolv-itbsqphLwtZ3iKLaUPPHMyYuZeYMv9TRavQYwuWxTkWt72B4E65yNJOjhd5mcApYQ', opacity: 1, brightness: 100, contrast: 100, saturate: 100, flipX: false, bgRemoved: false, locked: false, visible: true }
+          ]
+        },
+        {
+          id: 'p2',
+          name: 'Page 2',
+          bg: '#F3F4F6',
+          elements: [
+            { id: 'el6', type: 'text', name: 'Slide Title', x: 48, y: 180, w: 364, h: 52, rot: 0, text: 'Architectural Form', font: 'Space Grotesk', size: 34, color: '#171717', bold: true, italic: false, underline: false, align: 'center', opacity: 1, locked: false, visible: true }
+          ]
+        }
+      ];
+
+      let currentPageIdx = 0;
+      let selectedId = 'el3';
+      let activeTool = 'text';
+      let showRulers = false;
+      let history = [];
+      let redoStack = [];
+
+      const artboard = document.getElementById('artboard');
+      const elementsLayer = document.getElementById('canvas-elements');
+      const contextToolbar = document.getElementById('contextual-toolbar');
+      const toolPanel = document.getElementById('tool-panel');
+      const toolPanelTitle = document.getElementById('tool-panel-title');
+      const toolPanelBody = document.getElementById('tool-panel-body');
+      const autosaveEl = document.getElementById('autosave-status');
+
+      function currentPage() { return pages[currentPageIdx]; }
+      function getSelected() { return currentPage().elements.find(e => e.id === selectedId) || null; }
+
+      function markSaving() {
+        autosaveEl.innerHTML = '<span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">sync</span><span>Saving...</span>';
+        setTimeout(() => {
+          autosaveEl.innerHTML = '<span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">cloud_done</span><span>Saved</span>';
+        }, 450);
+      }
+
+      function pushHistory() {
+        history.push(JSON.stringify(pages));
+        if (history.length > 25) history.shift();
+        redoStack = [];
+        markSaving();
+      }
+
+      function renderCanvas() {
+        const page = currentPage();
+        artboard.style.backgroundColor = page.bg;
+        elementsLayer.innerHTML = '';
+
+        page.elements.forEach((el, idx) => {
+          if (!el.visible) return;
+          const node = document.createElement('div');
+          node.dataset.elId = el.id;
+          node.style.position = 'absolute';
+          node.style.left = el.x + 'px';
+          node.style.top = el.y + 'px';
+          node.style.width = el.w + 'px';
+          node.style.height = el.h + 'px';
+          node.style.transform = `rotate(${el.rot || 0}deg)`;
+          node.style.opacity = el.opacity ?? 1;
+          node.style.zIndex = idx + 1;
+          node.style.cursor = el.locked ? 'not-allowed' : 'move';
+
+          if (el.type === 'shape') {
+            node.style.backgroundColor = el.fill;
+            node.style.borderRadius = (el.radius || 0) + 'px';
+            if (el.border) node.style.border = `${el.border}px solid #171717`;
+          } else if (el.type === 'text') {
+            node.style.fontFamily = el.font;
+            node.style.fontSize = el.size + 'px';
+            node.style.color = el.color;
+            node.style.fontWeight = el.bold ? '700' : '400';
+            node.style.fontStyle = el.italic ? 'italic' : 'normal';
+            node.style.textDecoration = el.underline ? 'underline' : 'none';
+            node.style.textAlign = el.align || 'left';
+            node.style.lineHeight = '1.2';
+            node.textContent = el.text;
+            node.addEventListener('dblclick', (ev) => {
+              if (el.locked) return;
+              ev.stopPropagation();
+              const next = prompt('Edit text:', el.text);
+              if (next !== null) {
+                pushHistory();
+                el.text = next;
+                renderAll();
+              }
+            });
+          } else if (el.type === 'image') {
+            const img = document.createElement('img');
+            img.src = el.src;
+            img.alt = el.name;
+            img.draggable = false;
+            img.className = 'w-full h-full object-cover rounded';
+            img.style.filter = `brightness(${el.brightness}%) contrast(${el.contrast}%) saturate(${el.saturate}%)`;
+            if (el.flipX) img.style.transform = 'scaleX(-1)';
+            if (el.bgRemoved) img.style.outline = '2px dashed #7357E8';
+            node.appendChild(img);
+          }
+
+          if (el.id === selectedId) {
+            node.style.outline = '2px solid #7357E8';
+            node.style.outlineOffset = '2px';
+            if (!el.locked) {
+              const handle = document.createElement('div');
+              handle.className = 'absolute -bottom-1.5 -right-1.5 w-3 h-3 rounded-full bg-light-surface border-2 border-accent-purple cursor-nwse-resize';
+              handle.addEventListener('mousedown', (ev) => startResize(ev, el));
+              node.appendChild(handle);
+            }
+          }
+
+          node.addEventListener('mousedown', (ev) => {
+            ev.stopPropagation();
+            selectedId = el.id;
+            renderAll();
+            if (!el.locked && ev.button === 0) startDrag(ev, el);
+          });
+
+          node.addEventListener('contextmenu', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            selectedId = el.id;
+            renderAll();
+            const menu = document.getElementById('context-menu');
+            menu.style.left = ev.clientX + 'px';
+            menu.style.top = ev.clientY + 'px';
+            menu.hidden = false;
+          });
+
+          elementsLayer.appendChild(node);
+        });
+      }
+
+      function startDrag(ev, el) {
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        const origX = el.x;
+        const origY = el.y;
+        const gv = document.getElementById('guide-v');
+        const gh = document.getElementById('guide-h');
+        let moved = false;
+
+        function onMove(m) {
+          moved = true;
+          let nx = origX + (m.clientX - startX);
+          let ny = origY + (m.clientY - startY);
+          const cx = nx + el.w / 2;
+          const cy = ny + el.h / 2;
+          if (Math.abs(cx - 230) < 8) { nx = 230 - el.w / 2; gv.hidden = false; } else { gv.hidden = true; }
+          if (Math.abs(cy - 230) < 8) { ny = 230 - el.h / 2; gh.hidden = false; } else { gh.hidden = true; }
+          el.x = Math.round(nx);
+          el.y = Math.round(ny);
+          renderCanvas();
+        }
+        function onUp() {
+          gv.hidden = true;
+          gh.hidden = true;
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          if (moved) markSaving();
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      }
+
+      function startResize(ev, el) {
+        ev.stopPropagation();
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        const origW = el.w;
+        const origH = el.h;
+        pushHistory();
+        function onMove(m) {
+          el.w = Math.max(24, Math.round(origW + (m.clientX - startX)));
+          el.h = Math.max(20, Math.round(origH + (m.clientY - startY)));
+          renderCanvas();
+        }
+        function onUp() {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      }
+
+      function renderContextualToolbar() {
+        const el = getSelected();
+        if (!el) {
+          contextToolbar.innerHTML = `
+            <span class="font-label text-label-md text-light-on-surface-variant">Canvas:</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">1080 × 1080 px</span>
+            <div class="h-4 w-px bg-light-outline-variant mx-gutter-xs"></div>
+            <button type="button" id="toggle-rulers-btn" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md ${showRulers ? 'bg-light-surface-variant text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}">Rulers</button>
+          `;
+          document.getElementById('toggle-rulers-btn').addEventListener('click', () => {
+            showRulers = !showRulers;
+            document.getElementById('ruler-top').hidden = !showRulers;
+            renderContextualToolbar();
+          });
+          return;
+        }
+
+        if (el.type === 'text') {
+          contextToolbar.innerHTML = `
+            <select id="ctx-font" aria-label="Font family" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+              <option value="Space Grotesk" ${el.font === 'Space Grotesk' ? 'selected' : ''}>Space Grotesk</option>
+              <option value="Geist" ${el.font === 'Geist' ? 'selected' : ''}>Geist</option>
+              <option value="Geist Mono" ${el.font === 'Geist Mono' ? 'selected' : ''}>Geist Mono</option>
+            </select>
+            <input id="ctx-size" type="number" min="10" max="96" value="${el.size}" aria-label="Font size" class="w-16 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+            <button type="button" id="ctx-bold" class="w-7 h-7 rounded font-title text-label-lg ${el.bold ? 'bg-light-surface-variant text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}">B</button>
+            <button type="button" id="ctx-italic" class="w-7 h-7 rounded italic font-body text-label-lg ${el.italic ? 'bg-light-surface-variant text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}">I</button>
+            <button type="button" id="ctx-underline" class="w-7 h-7 rounded underline font-body text-label-lg ${el.underline ? 'bg-light-surface-variant text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}">U</button>
+            <div class="h-4 w-px bg-light-outline-variant"></div>
+            <div class="flex items-center gap-gutter-xs">
+              ${BRAND_COLORS.slice(0, 4).map(c => `<button type="button" data-ctx-color="${c}" aria-label="Color ${c}" class="w-5 h-5 rounded-full border border-light-outline-variant" style="background:${c};"></button>`).join('')}
+            </div>
+            <div class="h-4 w-px bg-light-outline-variant"></div>
+            <button type="button" id="ctx-align" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Align: ${el.align}</button>
+          `;
+          document.getElementById('ctx-font').addEventListener('change', (e) => { pushHistory(); el.font = e.target.value; renderAll(); });
+          document.getElementById('ctx-size').addEventListener('input', (e) => { el.size = parseInt(e.target.value, 10) || 16; renderCanvas(); });
+          document.getElementById('ctx-bold').addEventListener('click', () => { pushHistory(); el.bold = !el.bold; renderAll(); });
+          document.getElementById('ctx-italic').addEventListener('click', () => { pushHistory(); el.italic = !el.italic; renderAll(); });
+          document.getElementById('ctx-underline').addEventListener('click', () => { pushHistory(); el.underline = !el.underline; renderAll(); });
+          document.getElementById('ctx-align').addEventListener('click', () => {
+            const order = ['left', 'center', 'right'];
+            el.align = order[(order.indexOf(el.align) + 1) % 3];
+            renderAll();
+          });
+          contextToolbar.querySelectorAll('[data-ctx-color]').forEach(b => {
+            b.addEventListener('click', () => { pushHistory(); el.color = b.dataset.ctxColor; renderAll(); });
+          });
+        } else if (el.type === 'image') {
+          contextToolbar.innerHTML = `
+            <button type="button" id="ctx-bg-remove" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-variant text-light-primary font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_fix_high</span>
+              <span>${el.bgRemoved ? 'Restore Background' : 'Remove Background'}</span>
+            </button>
+            <button type="button" id="ctx-flip" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Flip H</button>
+            <button type="button" id="ctx-rot" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Rotate 90°</button>
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+              <span>Brightness</span>
+              <input id="ctx-bright" type="range" min="60" max="140" value="${el.brightness}" class="w-20 accent-accent-purple">
+            </label>
+            <button type="button" id="ctx-reset-img" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Reset</button>
+          `;
+          document.getElementById('ctx-bg-remove').addEventListener('click', () => {
+            pushHistory();
+            el.bgRemoved = !el.bgRemoved;
+            renderAll();
+          });
+          document.getElementById('ctx-flip').addEventListener('click', () => { pushHistory(); el.flipX = !el.flipX; renderAll(); });
+          document.getElementById('ctx-rot').addEventListener('click', () => { pushHistory(); el.rot = ((el.rot || 0) + 90) % 360; renderAll(); });
+          document.getElementById('ctx-bright').addEventListener('input', (e) => { el.brightness = parseInt(e.target.value, 10); renderCanvas(); });
+          document.getElementById('ctx-reset-img').addEventListener('click', () => {
+            pushHistory(); el.brightness = 100; el.contrast = 100; el.saturate = 100; el.flipX = false; el.rot = 0; el.bgRemoved = false; renderAll();
+          });
+        } else if (el.type === 'shape') {
+          contextToolbar.innerHTML = `
+            <span class="font-label text-label-md text-light-on-surface-variant">Fill:</span>
+            <div class="flex items-center gap-gutter-xs">
+              ${BRAND_COLORS.slice(0, 5).map(c => `<button type="button" data-shape-color="${c}" aria-label="Fill ${c}" class="w-5 h-5 rounded-full border border-light-outline-variant" style="background:${c};"></button>`).join('')}
+            </div>
+            <div class="h-4 w-px bg-light-outline-variant"></div>
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+              <span>Radius</span>
+              <input id="ctx-radius" type="range" min="0" max="48" value="${el.radius}" class="w-20 accent-accent-purple">
+            </label>
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+              <span>Border</span>
+              <input id="ctx-border" type="number" min="0" max="12" value="${el.border}" class="w-14 px-gutter-xs py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm">
+            </label>
+          `;
+          contextToolbar.querySelectorAll('[data-shape-color]').forEach(b => {
+            b.addEventListener('click', () => { pushHistory(); el.fill = b.dataset.shapeColor; renderAll(); });
+          });
+          document.getElementById('ctx-radius').addEventListener('input', (e) => { el.radius = parseInt(e.target.value, 10); renderCanvas(); });
+          document.getElementById('ctx-border').addEventListener('input', (e) => { el.border = parseInt(e.target.value, 10) || 0; renderCanvas(); });
+        }
+      }
+
+      function renderToolPanel() {
+        const titles = { select: 'Properties', text: 'Text', elements: 'Elements', uploads: 'Uploads', frames: 'Frames', background: 'Background', layers: 'Layers' };
+        toolPanelTitle.textContent = titles[activeTool] || 'Tools';
+
+        if (activeTool === 'text') {
+          toolPanelBody.innerHTML = `
+            <button type="button" data-add-text="heading" class="w-full p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-accent-purple">
+              <span class="font-headline text-headline-md text-light-on-surface block">Add a heading</span>
+            </button>
+            <button type="button" data-add-text="sub" class="w-full p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-accent-purple">
+              <span class="font-title text-title-md text-light-on-surface block">Add a subheading</span>
+            </button>
+            <button type="button" data-add-text="body" class="w-full p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left hover:border-accent-purple">
+              <span class="font-body text-body-md text-light-on-surface block">Add body text</span>
+            </button>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Font pairing suggestions</span>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-headline text-title-md text-light-on-surface">Space Grotesk + Geist</p>
+                <p class="font-body text-label-md text-light-on-surface-variant">Studio Editorial</p>
+              </div>
+            </div>
+          `;
+          toolPanelBody.querySelectorAll('[data-add-text]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              pushHistory();
+              const kind = btn.dataset.addText;
+              const id = 'el' + Date.now();
+              const cfg = kind === 'heading'
+                ? { text: 'New Heading', size: 32, font: 'Space Grotesk', bold: true, h: 44 }
+                : kind === 'sub'
+                ? { text: 'New Subheading', size: 20, font: 'Geist', bold: true, h: 30 }
+                : { text: 'Body copy goes here', size: 14, font: 'Geist', bold: false, h: 24 };
+              currentPage().elements.push({ id, type: 'text', name: cfg.text, x: 60, y: 180, w: 280, h: cfg.h, rot: 0, text: cfg.text, font: cfg.font, size: cfg.size, color: '#171717', bold: cfg.bold, italic: false, underline: false, align: 'left', opacity: 1, locked: false, visible: true });
+              selectedId = id;
+              renderAll();
+            });
+          });
+        } else if (activeTool === 'elements' || activeTool === 'frames') {
+          toolPanelBody.innerHTML = `
+            <span class="font-label text-label-md text-light-on-surface-variant">Shapes & Frames</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-add-shape="rect" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center gap-gutter-xs hover:border-accent-purple">
+                <span class="w-10 h-10 rounded-sm bg-charcoal"></span>
+                <span class="font-label text-label-sm text-light-on-surface">Square</span>
+              </button>
+              <button type="button" data-add-shape="circle" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center gap-gutter-xs hover:border-accent-purple">
+                <span class="w-10 h-10 rounded-full bg-accent-purple"></span>
+                <span class="font-label text-label-sm text-light-on-surface">Circle</span>
+              </button>
+              <button type="button" data-add-shape="pill" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center gap-gutter-xs hover:border-accent-purple">
+                <span class="w-12 h-6 my-2 rounded-full bg-light-surface-variant border border-accent-purple"></span>
+                <span class="font-label text-label-sm text-light-on-surface">Pill Badge</span>
+              </button>
+            </div>
+          `;
+          toolPanelBody.querySelectorAll('[data-add-shape]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              pushHistory();
+              const k = btn.dataset.addShape;
+              const id = 'el' + Date.now();
+              currentPage().elements.push({
+                id, type: 'shape', name: k === 'circle' ? 'Circle' : k === 'pill' ? 'Pill' : 'Rectangle',
+                x: 150, y: 150, w: k === 'pill' ? 140 : 100, h: k === 'pill' ? 44 : 100,
+                rot: 0, fill: k === 'circle' ? '#7357E8' : '#171717', radius: k === 'rect' ? 8 : 999, opacity: 1, border: 0, locked: false, visible: true
+              });
+              selectedId = id;
+              renderAll();
+            });
+          });
+        } else if (activeTool === 'uploads') {
+          const imgs = ['https://lh3.googleusercontent.com/aida/ALJJyrDC7pmk5dwbL07wANlBTk-gSzA-iVSTRuwYOyv-XjPURjFpUTfXZSI7TZunduiEKbQ3SJJaTm9YZHocYukDWLQggPXG2ZWmmhFiT5sc5Qa0LUMY4_N036QAHhEvNwz7gR5Xfu10whxHKp_P-OqaJtrR6PZrGdyzlft_DnZgr2mBMDJELFesdbtVNolv-itbsqphLwtZ3iKLaUPPHMyYuZeYMv9TRavQYwuWxTkWt72B4E65yNJOjhd5mcApYQ', 'https://lh3.googleusercontent.com/aida/ALJJyrCHtxVUgYXbM9AULFX69i0lRoCyfOhup8jX-SS7JZVLNQY1-JtJa6VBjVqd23UOTmLeHD1gu5s9QK7RKStWAyJcrHD-Slws6TDSO-etx6S_sK0UaAf4k9DqsUoS-TiCLVqnCPO_hnHWRLI7fs7u-tE5ojaKzVXZpwgvAXosnwUXJdFk0CaNbivQk45HQ85H061cnuNo8pCvp9VxpUYz6rqJMCkqbQTSXCWKTrInytSCs9gebPNaFlLRa_f3gW7dwg', 'https://lh3.googleusercontent.com/aida/ALJJyrDmJk_10Ji8KpZqgrSkIVqesLcxF5DkygXWMHMRHl_O-_lobDywT9P7XY8OKxtwsNPltkI7G8eUWn2MQoYUVpa_OByuJzM9Hd0JeKoHTtOashdFkWGRnEyPv0JMiJBtuvIxUsmdE7O3Uew7tZ4lYRLj2ZQIjJ4MRTqmlhIpsTxdTbuORLzTQlIVzZaO8b34ud68aUi_E1P_XykAkg39LjrnI5divaz7m1VKFaretzDMTbTmFnZQJga7cKBG', 'https://lh3.googleusercontent.com/aida/ALJJyrDfSuVUxIuJ_4b1Jz3vHTUUIUIwSZYp0zr_sOGzlOIT8ShQXNH2YeVvVjG0QGMWcQJFvo2U8s-k6cXrJCA6_hTsfn4UtUbB2Nx63dMIgL1Cs5tjP6VNUD06S81_hdHawuwS6KNeL_uPTTSR62aHjQBt68_zptvyD7GlvQAPMBv1Avi1tqd1hCsJYBVEsbiXpNavhGWP72rq0aootkrjyzW6BNcNpD3P3w7hksjFoI670nIM8-H-I89vI923'];
+          toolPanelBody.innerHTML = `
+            <label class="w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md text-center cursor-pointer hover:bg-light-primary-container">
+              <span>Upload Media</span>
+              <input type="file" accept="image/*" class="sr-only">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              ${imgs.map(src => `<button type="button" data-add-img="${src}" class="aspect-square rounded overflow-hidden border border-light-outline-variant hover:border-accent-purple"><img src="${src}" alt="Uploaded asset" class="w-full h-full object-cover"></button>`).join('')}
+            </div>
+          `;
+          toolPanelBody.querySelectorAll('[data-add-img]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              pushHistory();
+              const id = 'el' + Date.now();
+              currentPage().elements.push({ id, type: 'image', name: 'Uploaded Image', x: 100, y: 120, w: 240, h: 180, rot: 0, src: btn.dataset.addImg, opacity: 1, brightness: 100, contrast: 100, saturate: 100, flipX: false, bgRemoved: false, locked: false, visible: true });
+              selectedId = id;
+              renderAll();
+            });
+          });
+        } else if (activeTool === 'background') {
+          toolPanelBody.innerHTML = `
+            <span class="font-label text-label-md text-light-on-surface-variant">Brand & Solid Colors</span>
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              ${BRAND_COLORS.map(c => `<button type="button" data-bg-color="${c}" class="h-10 rounded border border-light-outline-variant" style="background:${c};" aria-label="Background ${c}"></button>`).join('')}
+            </div>
+          `;
+          toolPanelBody.querySelectorAll('[data-bg-color]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              pushHistory();
+              currentPage().bg = btn.dataset.bgColor;
+              renderCanvas();
+            });
+          });
+        } else if (activeTool === 'layers') {
+          const els = [...currentPage().elements].reverse();
+          toolPanelBody.innerHTML = els.map(el => `
+            <div class="p-gutter-sm rounded border ${el.id === selectedId ? 'border-accent-purple bg-light-surface-variant' : 'border-light-outline-variant bg-light-surface'} flex items-center justify-between gap-gutter-xs">
+              <button type="button" data-layer-select="${el.id}" class="min-w-0 flex-1 text-left font-label text-label-md text-light-on-surface truncate">${el.name}</button>
+              <button type="button" data-layer-vis="${el.id}" aria-label="Toggle visibility" class="w-6 h-6 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">${el.visible ? 'visibility' : 'visibility_off'}</span>
+              </button>
+              <button type="button" data-layer-lock="${el.id}" aria-label="Toggle lock" class="w-6 h-6 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">${el.locked ? 'lock' : 'lock_open'}</span>
+              </button>
+            </div>
+          `).join('');
+          toolPanelBody.querySelectorAll('[data-layer-select]').forEach(b => b.addEventListener('click', () => { selectedId = b.dataset.layerSelect; renderAll(); }));
+          toolPanelBody.querySelectorAll('[data-layer-vis]').forEach(b => b.addEventListener('click', () => {
+            const target = currentPage().elements.find(x => x.id === b.dataset.layerVis);
+            if (target) { target.visible = !target.visible; renderAll(); }
+          }));
+          toolPanelBody.querySelectorAll('[data-layer-lock]').forEach(b => b.addEventListener('click', () => {
+            const target = currentPage().elements.find(x => x.id === b.dataset.layerLock);
+            if (target) { target.locked = !target.locked; renderAll(); }
+          }));
+        } else {
+          toolPanelBody.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">Click any element on the canvas to move, resize, or edit its properties.</p>`;
+        }
+      }
+
+      function renderPages() {
+        const strip = document.getElementById('pages-strip');
+        strip.innerHTML = pages.map((p, i) => `
+          <button type="button" data-page-idx="${i}" class="px-gutter-md py-gutter-xs rounded border font-label text-label-md flex items-center gap-gutter-xs ${i === currentPageIdx ? 'border-accent-purple bg-light-surface-variant text-light-primary' : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant'}">
+            <span>${p.name}</span>
+          </button>
+        `).join('');
+        strip.querySelectorAll('[data-page-idx]').forEach(b => {
+          b.addEventListener('click', () => {
+            currentPageIdx = parseInt(b.dataset.pageIdx, 10);
+            selectedId = currentPage().elements[0]?.id || null;
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderCanvas();
+        renderContextualToolbar();
+        renderToolPanel();
+        renderPages();
+      }
+
+      // Tool rail clicks
+      document.querySelectorAll('.tool-rail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTool = btn.dataset.tool;
+          toolPanel.hidden = false;
+          document.querySelectorAll('.tool-rail-btn').forEach(b => {
+            b.className = b === btn
+              ? 'tool-rail-btn w-12 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs bg-light-surface-variant text-light-primary'
+              : 'tool-rail-btn w-12 py-gutter-xs rounded flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:bg-light-surface-container-low';
+          });
+          renderToolPanel();
+        });
+      });
+
+      document.getElementById('collapse-panel-btn').addEventListener('click', () => { toolPanel.hidden = true; });
+      document.getElementById('artboard').addEventListener('mousedown', () => { selectedId = null; document.getElementById('context-menu').hidden = true; renderAll(); });
+      document.addEventListener('click', () => { document.getElementById('context-menu').hidden = true; });
+
+      // Context menu actions
+      document.querySelectorAll('[data-ctx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = getSelected();
+          if (!el) return;
+          const act = btn.dataset.ctx;
+          pushHistory();
+          const els = currentPage().elements;
+          const idx = els.indexOf(el);
+          if (act === 'duplicate') {
+            const copy = { ...el, id: 'el' + Date.now(), x: el.x + 16, y: el.y + 16, name: el.name + ' Copy' };
+            els.push(copy);
+            selectedId = copy.id;
+          } else if (act === 'delete') {
+            els.splice(idx, 1);
+            selectedId = null;
+          } else if (act === 'lock') {
+            el.locked = !el.locked;
+          } else if (act === 'forward' && idx < els.length - 1) {
+            [els[idx], els[idx + 1]] = [els[idx + 1], els[idx]];
+          } else if (act === 'backward' && idx > 0) {
+            [els[idx], els[idx - 1]] = [els[idx - 1], els[idx]];
+          }
+          renderAll();
+        });
+      });
+
+      // Undo / Redo / Zoom / Add Page
+      document.getElementById('undo-btn').addEventListener('click', () => {
+        if (!history.length) return;
+        redoStack.push(JSON.stringify(pages));
+        pages = JSON.parse(history.pop());
+        renderAll();
+      });
+      document.getElementById('redo-btn').addEventListener('click', () => {
+        if (!redoStack.length) return;
+        history.push(JSON.stringify(pages));
+        pages = JSON.parse(redoStack.pop());
+        renderAll();
+      });
+      document.getElementById('zoom-select').addEventListener('change', (e) => {
+        document.getElementById('artboard-wrapper').style.transform = `scale(${e.target.value})`;
+      });
+      document.getElementById('add-page-btn').addEventListener('click', () => {
+        pushHistory();
+        pages.push({ id: 'p' + Date.now(), name: 'Page ' + (pages.length + 1), bg: '#FFFFFF', elements: [] });
+        currentPageIdx = pages.length - 1;
+        selectedId = null;
+        renderAll();
+      });
+
+      // Export Modal
+      const exportDialog = document.getElementById('export-dialog');
+      document.getElementById('open-export-btn').addEventListener('click', () => {
+        document.getElementById('export-progress').hidden = true;
+        exportDialog.showModal();
+      });
+      document.getElementById('close-export-btn').addEventListener('click', () => exportDialog.close());
+      document.getElementById('cancel-export-btn').addEventListener('click', () => exportDialog.close());
+      document.getElementById('run-export-btn').addEventListener('click', () => {
+        const prog = document.getElementById('export-progress');
+        const txt = document.getElementById('export-status-text');
+        const fmt = document.getElementById('export-format').value;
+        prog.hidden = false;
+        txt.textContent = `Rendering ${fmt} export...`;
+        setTimeout(() => {
+          txt.textContent = `${fmt} ready — download started.`;
+        }, 700);
+      });
+
+      // Share & Permissions Modal
+      const shareDialog = document.getElementById('share-dialog');
+      document.getElementById('share-btn').addEventListener('click', () => shareDialog.showModal());
+      document.getElementById('close-share-btn').addEventListener('click', () => shareDialog.close());
+      document.getElementById('share-invite-btn').addEventListener('click', () => {
+        const emailInput = document.getElementById('share-invite-email');
+        const email = emailInput.value.trim();
+        if (!email) return;
+        const role = document.getElementById('share-invite-role').value;
+        const initials = email.slice(0, 2).toUpperCase();
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm flex items-center justify-center">${initials}</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">${email.split('@')[0]}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">${email}</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">${role}</span>
+        `;
+        document.getElementById('share-members').appendChild(row);
+        emailInput.value = '';
+      });
+      document.getElementById('copy-share-link-btn').addEventListener('click', () => {
+        const lbl = document.getElementById('copy-share-link-label');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy Link'; }, 1500);
+      });
+
+      // Resize Design Switcher Modal
+      const resizeDialog = document.getElementById('resize-dialog');
+      const resizeWInput = document.getElementById('resize-w-input');
+      const resizeHInput = document.getElementById('resize-h-input');
+      document.getElementById('resize-btn').addEventListener('click', () => resizeDialog.showModal());
+      document.getElementById('close-resize-btn').addEventListener('click', () => resizeDialog.close());
+      document.querySelectorAll('.resize-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          resizeWInput.value = btn.dataset.rw;
+          resizeHInput.value = btn.dataset.rh;
+          document.querySelectorAll('.resize-preset').forEach(b => {
+            b.className = b === btn
+              ? 'resize-preset px-gutter-md py-gutter-sm rounded-lg border border-accent-purple bg-light-surface-variant/30 flex items-center justify-between font-label text-label-md text-light-on-surface'
+              : 'resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface hover:border-accent-purple';
+          });
+        });
+      });
+      function applyArtboardSize(w, h) {
+        const rw = Math.max(100, parseInt(w, 10) || 1080);
+        const rh = Math.max(100, parseInt(h, 10) || 1080);
+        const previewW = 460;
+        const previewH = Math.max(240, Math.min(540, Math.round(previewW * (rh / rw))));
+        artboard.style.width = previewW + 'px';
+        artboard.style.height = previewH + 'px';
+        document.getElementById('resize-btn-label').textContent = `${rw}×${rh}`;
+      }
+      document.getElementById('apply-resize-btn').addEventListener('click', () => {
+        applyArtboardSize(resizeWInput.value, resizeHInput.value);
+        resizeDialog.close();
+      });
+      document.getElementById('copy-resize-btn').addEventListener('click', () => {
+        pushHistory();
+        const rw = Math.max(100, parseInt(resizeWInput.value, 10) || 1080);
+        const rh = Math.max(100, parseInt(resizeHInput.value, 10) || 1080);
+        const cloned = JSON.parse(JSON.stringify(currentPage()));
+        cloned.id = 'p' + Date.now();
+        cloned.name = `${cloned.name} (${rw}×${rh})`;
+        pages.push(cloned);
+        currentPageIdx = pages.length - 1;
+        applyArtboardSize(rw, rh);
+        renderAll();
+        resizeDialog.close();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
+        if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+          pushHistory();
+          currentPage().elements = currentPage().elements.filter(x => x.id !== selectedId);
+          selectedId = null;
+          renderAll();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

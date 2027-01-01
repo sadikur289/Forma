@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export (Mobile) — Forma Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-purple': '#7357E8',
+        'charcoal': '#171717',
+        'soft-grey': '#F3F4F6',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5A3BCE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7357E8',
+        'light-on-primary-container': '#F9F3FF',
+        'light-secondary': '#605692',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7BBFF',
+        'light-on-secondary-container': '#524884',
+        'light-tertiary': '#864800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95D00',
+        'light-on-tertiary-container': '#FFF3ED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171717',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EAE7E7',
+        'light-surface-container-high': '#E5E2E1',
+        'light-surface-container-highest': '#DCD9D9',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#E6DFF3',
+        'light-on-surface-variant': '#484554',
+        'light-outline': '#797586',
+        'light-outline-variant': '#D4D4D8',
+        'light-inverse-surface': '#171717',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#CABEFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#31009A',
+        'dark-primary-container': '#7357E8',
+        'dark-on-primary-container': '#F9F3FF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322761',
+        'dark-secondary-container': '#483E79',
+        'dark-on-secondary-container': '#B8ACF0',
+        'dark-tertiary': '#FFB77A',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#A95D00',
+        'dark-on-tertiary-container': '#FFF3ED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171717',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#171717',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#2A2A2A',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-surface-container-highest': '#383838',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#484554',
+        'dark-on-surface-variant': '#C9C4D7',
+        'dark-outline': '#938EA0',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#171717',
+        'dark-inverse-primary': '#6142D5',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .canvas-dot-grid {
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Task Header -->
+    <header class="sticky top-0 z-20 h-12 bg-light-surface border-b border-light-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../design-editor-mobile/DesignEditorMobile.html" aria-label="Back to editor" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Export Design</span>
+      <span class="w-8"></span>
+    </header>
+
+    <!-- Mobile Single-Column Content -->
+    <main class="flex-1 p-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Compact Output Preview -->
+      <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-20 h-20 rounded-lg canvas-dot-grid border border-light-outline-variant overflow-hidden shrink-0">
+          <img src="images/image_1.png" alt="Q1 Product Launch preview" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+          <h1 class="font-title text-title-md text-light-on-surface truncate">Q1 Product Launch</h1>
+          <span id="exm-dim-badge" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2160 × 2160 px</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="exm-page-summary" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">3 of 3 pages</span>
+            <span id="exm-size-est" class="font-mono text-mono-sm text-light-primary tabular-nums">~2.4 MB</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Format Selection -->
+      <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-light-on-surface">File Format</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-exm-fmt="PNG" class="exm-fmt-btn min-w-0 flex flex-col items-start p-gutter-sm rounded-lg bg-light-surface-variant border border-accent-purple text-left">
+            <span class="font-title text-title-md text-light-primary">PNG</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Lossless</span>
+          </button>
+          <button type="button" data-exm-fmt="JPG" class="exm-fmt-btn min-w-0 flex flex-col items-start p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left">
+            <span class="font-title text-title-md text-light-on-surface">JPG</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Compact</span>
+          </button>
+          <button type="button" data-exm-fmt="PDF" class="exm-fmt-btn min-w-0 flex flex-col items-start p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left">
+            <span class="font-title text-title-md text-light-on-surface">PDF</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Print</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pages Selection -->
+      <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface">Select Pages</span>
+          <button type="button" id="exm-toggle-all" class="font-label text-label-md text-light-primary">All Pages</button>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <input type="checkbox" checked class="exm-page-cb rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+            <span class="font-label text-label-md text-light-on-surface">Page 1</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <input type="checkbox" checked class="exm-page-cb rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+            <span class="font-label text-label-md text-light-on-surface">Page 2</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <input type="checkbox" checked class="exm-page-cb rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+            <span class="font-label text-label-md text-light-on-surface">Page 3</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Resolution, Quality & Options -->
+      <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Resolution Scale</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-exm-scale="1" class="exm-scale-btn py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">1x</button>
+            <button type="button" data-exm-scale="2" class="exm-scale-btn py-gutter-sm rounded bg-light-surface-variant border border-accent-purple font-mono text-mono-sm text-light-primary">2x</button>
+            <button type="button" data-exm-scale="3" class="exm-scale-btn py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">3x</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Image Quality</span>
+            <span id="exm-qual-val" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">90%</span>
+          </div>
+          <input type="range" id="exm-quality" min="60" max="100" value="90" class="w-full accent-accent-purple">
+        </div>
+
+        <label id="exm-trans-row" class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface">Transparent Background (PNG)</span>
+          <input type="checkbox" id="exm-transparent" class="rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+        </label>
+
+        <label class="flex items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface">Compress File Size</span>
+          <input type="checkbox" id="exm-compress" checked class="rounded border-light-outline-variant text-light-primary focus:ring-accent-purple">
+        </label>
+      </section>
+
+      <!-- Progress, Success & Error Feedback -->
+      <div id="exm-progress-wrap" hidden class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface">Rendering export...</span>
+          <span id="exm-progress-pct" class="font-mono text-mono-sm text-light-primary tabular-nums">0%</span>
+        </div>
+        <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="exm-progress-bar" class="h-full bg-accent-purple" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <p id="exm-success-msg" hidden class="px-gutter-md py-gutter-sm rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-md text-success text-center">Export complete — original project preserved.</p>
+      <p id="exm-error-msg" hidden role="alert" class="px-gutter-md py-gutter-sm rounded-lg bg-light-error-container font-label text-label-md text-light-error text-center">Select at least one page to export.</p>
+    </main>
+
+    <!-- Fixed Mobile Bottom CTA Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-light-surface border-t border-light-outline-variant p-gutter-md">
+      <button type="button" id="exm-download-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+        <span id="exm-download-label" data-design-text-token="label-lg">Download PNG (2x)</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let fmt = 'PNG';
+      let scale = 2;
+      let quality = 90;
+
+      const dimBadge = document.getElementById('exm-dim-badge');
+      const pageSummary = document.getElementById('exm-page-summary');
+      const sizeEst = document.getElementById('exm-size-est');
+      const transRow = document.getElementById('exm-trans-row');
+      const transInput = document.getElementById('exm-transparent');
+      const qualInput = document.getElementById('exm-quality');
+      const qualVal = document.getElementById('exm-qual-val');
+      const dlLabel = document.getElementById('exm-download-label');
+      const progressWrap = document.getElementById('exm-progress-wrap');
+      const progressBar = document.getElementById('exm-progress-bar');
+      const progressPct = document.getElementById('exm-progress-pct');
+      const successMsg = document.getElementById('exm-success-msg');
+      const errorMsg = document.getElementById('exm-error-msg');
+
+      function selectedPageCount() {
+        return document.querySelectorAll('.exm-page-cb:checked').length;
+      }
+
+      function updateSummary() {
+        const count = selectedPageCount();
+        const px = 1080 * scale;
+        dimBadge.textContent = `${px} × ${px} px`;
+        pageSummary.textContent = `${count} of 3 pages`;
+        const baseMb = fmt === 'PDF' ? 1.1 : fmt === 'PNG' ? 0.8 : 0.35;
+        const est = (baseMb * Math.max(1, count) * (scale * 0.65) * (quality / 100)).toFixed(1);
+        sizeEst.textContent = count ? `~${est} MB` : '0 MB';
+        dlLabel.textContent = fmt === 'PDF' ? `Download PDF (${count} pages)` : `Download ${fmt} (${scale}x)`;
+        transInput.disabled = fmt !== 'PNG';
+        transRow.classList.toggle('opacity-50', fmt !== 'PNG');
+      }
+
+      document.querySelectorAll('.exm-fmt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fmt = btn.dataset.exmFmt;
+          document.querySelectorAll('.exm-fmt-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'exm-fmt-btn min-w-0 flex flex-col items-start p-gutter-sm rounded-lg bg-light-surface-variant border border-accent-purple text-left'
+              : 'exm-fmt-btn min-w-0 flex flex-col items-start p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-left';
+            b.querySelector('span').className = active ? 'font-title text-title-md text-light-primary' : 'font-title text-title-md text-light-on-surface';
+          });
+          successMsg.hidden = true;
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.exm-scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          scale = +btn.dataset.exmScale;
+          document.querySelectorAll('.exm-scale-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'exm-scale-btn py-gutter-sm rounded bg-light-surface-variant border border-accent-purple font-mono text-mono-sm text-light-primary'
+              : 'exm-scale-btn py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface';
+          });
+          updateSummary();
+        });
+      });
+
+      qualInput.addEventListener('input', () => {
+        quality = +qualInput.value;
+        qualVal.textContent = quality + '%';
+        updateSummary();
+      });
+
+      document.querySelectorAll('.exm-page-cb').forEach(cb => cb.addEventListener('change', () => {
+        errorMsg.hidden = true;
+        updateSummary();
+      }));
+
+      document.getElementById('exm-toggle-all').addEventListener('click', () => {
+        const cbs = document.querySelectorAll('.exm-page-cb');
+        const allChecked = selectedPageCount() === cbs.length;
+        cbs.forEach(cb => { cb.checked = !allChecked; });
+        errorMsg.hidden = true;
+        updateSummary();
+      });
+
+      document.getElementById('exm-download-btn').addEventListener('click', () => {
+        successMsg.hidden = true;
+        errorMsg.hidden = true;
+        if (selectedPageCount() === 0) {
+          errorMsg.hidden = false;
+          return;
+        }
+        progressWrap.hidden = false;
+        progressBar.style.width = '35%';
+        progressPct.textContent = '35%';
+        setTimeout(() => {
+          progressBar.style.width = '100%';
+          progressPct.textContent = '100%';
+          setTimeout(() => {
+            progressWrap.hidden = true;
+            successMsg.hidden = false;
+          }, 220);
+        }, 260);
+      });
+
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

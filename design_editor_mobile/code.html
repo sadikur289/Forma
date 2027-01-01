@@ -1,0 +1,1161 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Editor (Mobile) — Forma Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-purple': '#7357E8',
+        'charcoal': '#171717',
+        'soft-grey': '#F3F4F6',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5A3BCE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7357E8',
+        'light-on-primary-container': '#F9F3FF',
+        'light-secondary': '#605692',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7BBFF',
+        'light-on-secondary-container': '#524884',
+        'light-tertiary': '#864800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A95D00',
+        'light-on-tertiary-container': '#FFF3ED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171717',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EAE7E7',
+        'light-surface-container-high': '#E5E2E1',
+        'light-surface-container-highest': '#DCD9D9',
+        'light-on-surface': '#171717',
+        'light-surface-variant': '#E6DFF3',
+        'light-on-surface-variant': '#484554',
+        'light-outline': '#797586',
+        'light-outline-variant': '#D4D4D8',
+        'light-inverse-surface': '#171717',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#CABEFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#31009A',
+        'dark-primary-container': '#7357E8',
+        'dark-on-primary-container': '#F9F3FF',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322761',
+        'dark-secondary-container': '#483E79',
+        'dark-on-secondary-container': '#B8ACF0',
+        'dark-tertiary': '#FFB77A',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#A95D00',
+        'dark-on-tertiary-container': '#FFF3ED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171717',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#171717',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#2A2A2A',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#2E2E2E',
+        'dark-surface-container-highest': '#383838',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#484554',
+        'dark-on-surface-variant': '#C9C4D7',
+        'dark-outline': '#938EA0',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#171717',
+        'dark-inverse-primary': '#6142D5',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .canvas-dot-grid {
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased select-none">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Editor Top Bar -->
+    <header class="h-12 bg-light-surface border-b border-light-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm z-30 shrink-0">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <a href="../home-mobile/HomeMobile.html" aria-label="Back to home" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <input type="text" value="Q1 Launch" aria-label="Design name" class="font-title text-title-md text-light-on-surface bg-transparent border border-transparent rounded px-gutter-xs py-gutter-xs focus:border-accent-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple w-28 truncate">
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="m-undo-btn" type="button" aria-label="Undo" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+        </button>
+        <button id="m-redo-btn" type="button" aria-label="Redo" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span>
+        </button>
+        <button id="m-share-btn" type="button" aria-label="Share and permissions" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+        </button>
+        <button id="m-export-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Canvas-First Workspace -->
+    <main class="flex-1 flex flex-col min-h-0 relative pb-24">
+
+      <!-- Zoom & Page Pill Bar -->
+      <div class="px-gutter-md py-gutter-xs flex items-center justify-between bg-light-surface border-b border-light-outline-variant">
+        <button id="m-resize-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:border-accent-purple">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">aspect_ratio</span>
+          <span id="m-resize-label" class="tabular-nums">1080 × 1080 px</span>
+        </button>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="m-zoom-out" aria-label="Zoom out" class="w-7 h-7 rounded bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">remove</span>
+          </button>
+          <span id="m-zoom-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-11 text-center">100%</span>
+          <button type="button" id="m-zoom-in" aria-label="Zoom in" class="w-7 h-7 rounded bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered Touch Artboard -->
+      <div class="flex-1 canvas-dot-grid flex items-center justify-center p-gutter-lg overflow-hidden">
+        <div id="m-artboard-wrap" class="transition-transform duration-state-change" style="transform: scale(1);">
+          <div id="m-artboard" class="relative w-[320px] h-[320px] bg-light-surface border border-light-outline-variant shadow-md overflow-hidden">
+            <div id="m-canvas-elements" class="relative w-full h-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Contextual Quick Bar (Visible when an element is selected) -->
+      <div id="m-context-bar" class="mx-gutter-md mb-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface border border-light-outline-variant shadow-sm flex items-center justify-between gap-gutter-sm">
+        <span id="m-selected-name" class="font-label text-label-md text-light-on-surface truncate max-w-[110px] shrink-0">Selected: Main Heading</span>
+        <div class="flex items-center gap-gutter-xs overflow-x-auto">
+          <button type="button" id="m-edit-text-btn" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-variant font-label text-label-sm text-light-primary">Edit Text</button>
+          <button type="button" id="m-format-btn" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Format</button>
+          <button type="button" id="m-remove-bg-btn" hidden class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-variant font-label text-label-sm text-light-primary">Remove BG</button>
+          <button type="button" id="m-adjust-img-btn" hidden class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Adjust</button>
+          <button type="button" id="m-shape-style-btn" hidden class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-variant font-label text-label-sm text-light-primary">Style</button>
+          <button type="button" id="m-stroke-btn" hidden class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Stroke</button>
+          <button type="button" id="m-pos-btn" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Position</button>
+          <button type="button" id="m-nudge-btn" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Nudge</button>
+          <button type="button" id="m-opacity-btn" class="shrink-0 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface">Opacity</button>
+          <button type="button" id="m-dup-btn" aria-label="Duplicate" class="shrink-0 w-8 h-8 rounded bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>
+          </button>
+          <button type="button" id="m-del-btn" aria-label="Delete" class="shrink-0 w-8 h-8 rounded bg-light-error-container flex items-center justify-center text-light-error">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Mobile Tool Drawer -->
+      <section id="m-tool-sheet" hidden aria-label="Tool drawer" class="mx-gutter-md mb-gutter-sm rounded-xl bg-light-surface border border-light-outline-variant shadow-lg p-gutter-md flex flex-col gap-gutter-md z-20">
+        <div class="flex items-center justify-between">
+          <h2 id="m-sheet-title" class="font-title text-title-md text-light-on-surface">Add Text</h2>
+          <button type="button" id="m-close-sheet" aria-label="Close panel" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="m-sheet-body" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Editor Bottom Bar -->
+    <nav aria-label="Editor tools" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface border-t border-light-outline-variant px-gutter-xs py-gutter-xs grid grid-cols-5 items-center">
+      <button type="button" data-m-tool="text" class="m-tool-btn flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">title</span>
+        <span class="font-label text-label-sm">Text</span>
+      </button>
+      <button type="button" data-m-tool="elements" class="m-tool-btn flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shapes</span>
+        <span class="font-label text-label-sm">Elements</span>
+      </button>
+      <button type="button" data-m-tool="uploads" class="m-tool-btn flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+        <span class="font-label text-label-sm">Uploads</span>
+      </button>
+      <button type="button" data-m-tool="background" class="m-tool-btn flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_color_fill</span>
+        <span class="font-label text-label-sm">Bg</span>
+      </button>
+      <button type="button" data-m-tool="layers" class="m-tool-btn flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        <span class="font-label text-label-sm">Layers</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Text Editor Overlay -->
+  <div id="m-text-editor-overlay" hidden role="dialog" aria-modal="true" aria-label="Full-screen text editor" class="fixed inset-0 z-50 bg-light-surface flex flex-col">
+    <header class="h-12 px-gutter-md border-b border-light-outline-variant flex items-center justify-between shrink-0">
+      <button type="button" id="m-te-cancel" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Cancel</button>
+      <span class="font-title text-title-md text-light-on-surface">Edit Text</span>
+      <button type="button" id="m-te-done" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Done</button>
+    </header>
+    <div class="flex-1 p-gutter-lg flex flex-col gap-gutter-md bg-light-surface-container-low">
+      <textarea id="m-te-input" rows="5" aria-label="Text content" class="w-full rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg text-light-on-surface focus:border-accent-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple"></textarea>
+
+      <!-- Font Family -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Font Family</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-te-font="Space Grotesk" class="m-te-font-btn py-gutter-xs px-gutter-sm rounded bg-light-surface border border-light-outline-variant font-headline text-label-md text-light-on-surface">Space Grotesk</button>
+          <button type="button" data-te-font="Geist" class="m-te-font-btn py-gutter-xs px-gutter-sm rounded bg-light-surface border border-light-outline-variant font-body text-label-md text-light-on-surface">Geist</button>
+          <button type="button" data-te-font="Geist Mono" class="m-te-font-btn py-gutter-xs px-gutter-sm rounded bg-light-surface border border-light-outline-variant font-mono text-label-md text-light-on-surface">Geist Mono</button>
+        </div>
+      </div>
+
+      <!-- Format & Alignment Row -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" id="m-te-bold" aria-label="Bold" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant font-headline text-title-md text-light-on-surface">B</button>
+          <button type="button" id="m-te-italic" aria-label="Italic" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant italic font-body text-title-md text-light-on-surface">I</button>
+          <button type="button" id="m-te-underline" aria-label="Underline" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant underline font-body text-title-md text-light-on-surface">U</button>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" data-te-align="left" aria-label="Align left" class="m-te-align-btn w-9 h-9 rounded bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">format_align_left</span>
+          </button>
+          <button type="button" data-te-align="center" aria-label="Align center" class="m-te-align-btn w-9 h-9 rounded bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">format_align_center</span>
+          </button>
+          <button type="button" data-te-align="right" aria-label="Align right" class="m-te-align-btn w-9 h-9 rounded bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">format_align_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Size Slider -->
+      <div class="flex items-center gap-gutter-md bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md">
+        <span class="font-label text-label-md text-light-on-surface-variant">Size</span>
+        <input type="range" id="m-te-size" min="12" max="42" value="24" class="flex-1 accent-accent-purple">
+        <span id="m-te-size-val" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-10 text-right">24px</span>
+      </div>
+
+      <!-- Brand & Text Colors -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Text Color</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" data-te-color="#171717" aria-label="Charcoal" class="m-te-color-btn w-9 h-9 rounded-full border border-light-outline-variant" style="background:#171717;"></button>
+          <button type="button" data-te-color="#7357E8" aria-label="Accent Purple" class="m-te-color-btn w-9 h-9 rounded-full border border-light-outline-variant" style="background:#7357E8;"></button>
+          <button type="button" data-te-color="#5A3BCE" aria-label="Deep Violet" class="m-te-color-btn w-9 h-9 rounded-full border border-light-outline-variant" style="background:#5A3BCE;"></button>
+          <button type="button" data-te-color="#484554" aria-label="Slate" class="m-te-color-btn w-9 h-9 rounded-full border border-light-outline-variant" style="background:#484554;"></button>
+          <button type="button" data-te-color="#FFFFFF" aria-label="White" class="m-te-color-btn w-9 h-9 rounded-full border border-light-outline-variant" style="background:#FFFFFF;"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Remover Bottom Sheet -->
+  <dialog id="m-bg-remover-dialog" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="w-full max-w-sm rounded-t-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40 mt-auto mb-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_fix_high</span>
+        <h2 class="font-title text-title-md text-light-on-surface">Background Remover</h2>
+      </div>
+      <button type="button" id="m-close-bgr" aria-label="Close dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex rounded bg-light-surface-container-low p-gutter-xs gap-gutter-xs">
+          <button type="button" id="m-bgr-before" class="px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface-variant">Before</button>
+          <button type="button" id="m-bgr-after" class="px-gutter-sm py-gutter-xs rounded bg-light-surface font-label text-label-md text-light-on-surface shadow-sm">After</button>
+        </div>
+        <span id="m-bgr-status" class="font-label text-label-md text-light-on-surface-variant">Ready</span>
+      </div>
+
+      <div id="m-bgr-preview-box" class="h-44 rounded-lg border border-light-outline-variant overflow-hidden flex items-center justify-center bg-light-surface-container-low">
+        <img id="m-bgr-preview-img" src="images/image_1.png" alt="Subject preview" class="w-full h-full object-cover">
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="m-bgr-run" class="flex-1 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Remove Background</button>
+        <button type="button" id="m-bgr-apply" hidden class="flex-1 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply to Canvas</button>
+        <button type="button" id="m-bgr-restore" hidden class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Restore</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Mobile Export Bottom Sheet -->
+  <dialog id="m-export-sheet" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="w-full max-w-sm rounded-t-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40 mt-auto mb-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-title text-title-md text-light-on-surface">Export Design</h2>
+      <button type="button" id="m-close-export" aria-label="Close dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" class="py-gutter-sm rounded bg-light-surface-variant border border-accent-purple font-label text-label-md text-light-primary">PNG</button>
+        <button type="button" class="py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">JPG</button>
+        <button type="button" class="py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">PDF</button>
+      </div>
+      <button type="button" id="m-download-now" class="w-full py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Download PNG (2x)</button>
+      <p id="m-export-done" hidden class="font-label text-label-md text-success text-center">PNG ready — saved to device.</p>
+    </div>
+  </dialog>
+
+  <!-- Mobile Share & Permissions Bottom Sheet -->
+  <dialog id="m-share-dialog" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="w-full max-w-sm rounded-t-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40 mt-auto mb-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-title text-title-md text-light-on-surface">Share &amp; Permissions</h2>
+      <button type="button" id="m-close-share" aria-label="Close share dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs">
+        <input type="email" id="m-share-email" placeholder="Invite by email..." class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-accent-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple">
+        <button type="button" id="m-share-invite" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">Invite</button>
+      </div>
+      <div id="m-share-members" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="images/image_2.png" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Alex Rivera (You)</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Owner</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm flex items-center justify-center">ML</span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Maya Lin</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">maya@formastudio.co</p>
+            </div>
+          </div>
+          <select aria-label="Maya Lin role" class="px-gutter-sm py-gutter-xs rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+            <option selected>Can edit</option>
+            <option>Can comment</option>
+            <option>Can view</option>
+          </select>
+        </div>
+      </div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <select aria-label="Link access" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <option>Anyone with link</option>
+          <option>Studio only</option>
+          <option>Restricted</option>
+        </select>
+        <button type="button" id="m-copy-link" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">link</span>
+          <span id="m-copy-link-label">Copy Link</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Mobile Resize Design Switcher Bottom Sheet -->
+  <dialog id="m-resize-dialog" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="w-full max-w-sm rounded-t-xl bg-light-surface border border-light-outline-variant p-0 shadow-lg backdrop:bg-light-scrim/40 mt-auto mb-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-title text-title-md text-light-on-surface">Resize Design</h2>
+      <button type="button" id="m-close-resize" aria-label="Close resize dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Width (px)</span>
+          <input type="number" id="m-rw-input" value="1080" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Height (px)</span>
+          <input type="number" id="m-rh-input" value="1080" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+        </label>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <button type="button" data-mrw="1080" data-mrh="1080" class="m-resize-preset px-gutter-md py-gutter-sm rounded-lg border border-accent-purple bg-light-surface-variant/30 flex items-center justify-between font-label text-label-md text-light-on-surface">
+          <span>Instagram Post</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1080 × 1080</span>
+        </button>
+        <button type="button" data-mrw="1080" data-mrh="1920" class="m-resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface">
+          <span>Instagram Story</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1080 × 1920</span>
+        </button>
+        <button type="button" data-mrw="1280" data-mrh="720" class="m-resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface">
+          <span>YouTube Thumbnail</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1280 × 720</span>
+        </button>
+      </div>
+      <button type="button" id="m-apply-resize" class="w-full py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply Size</button>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="8b5963e0675d99a9===../../images/tpl_social_launch.jpg|||8b5963e0675d99a9===../../images/tpl_social_launch.jpg|||c55884bda16d34ce===../../images/tpl_editorial_poster.jpg|||7293c872d0a1fe7a===../../images/tpl_youtube_thumb.jpg|||23834e568a55a789===../../images/tpl_presentation.jpg">
+    (function () {
+      let elements = [
+        { id: 'me1', type: 'shape', name: 'Accent Pill', x: 24, y: 22, w: 96, h: 22, fill: '#7357E8', radius: 12, opacity: 100, visible: true, locked: false },
+        { id: 'me2', type: 'text', name: 'Main Heading', x: 24, y: 54, w: 260, h: 34, text: 'Sound, Refined.', font: 'Space Grotesk', size: 24, color: '#171717', bold: true, italic: false, underline: false, align: 'left', opacity: 100, visible: true, locked: false },
+        { id: 'me3', type: 'image', name: 'Product Photo', x: 24, y: 102, w: 272, h: 190, src: 'https://lh3.googleusercontent.com/aida/ALJJyrDC7pmk5dwbL07wANlBTk-gSzA-iVSTRuwYOyv-XjPURjFpUTfXZSI7TZunduiEKbQ3SJJaTm9YZHocYukDWLQggPXG2ZWmmhFiT5sc5Qa0LUMY4_N036QAHhEvNwz7gR5Xfu10whxHKp_P-OqaJtrR6PZrGdyzlft_DnZgr2mBMDJELFesdbtVNolv-itbsqphLwtZ3iKLaUPPHMyYuZeYMv9TRavQYwuWxTkWt72B4E65yNJOjhd5mcApYQ', opacity: 100, brightness: 100, contrast: 100, saturate: 100, blur: 0, flipX: false, flipY: false, bgRemoved: false, visible: true, locked: false }
+      ];
+      let bg = '#FFFFFF';
+      let selectedId = 'me2';
+      let zoom = 1;
+      let history = [];
+      let redoStack = [];
+
+      const brandSwatches = ['#171717', '#7357E8', '#5A3BCE', '#F3F4F6', '#FFFFFF'];
+
+      const artboard = document.getElementById('m-artboard');
+      const container = document.getElementById('m-canvas-elements');
+      const ctxBar = document.getElementById('m-context-bar');
+      const selName = document.getElementById('m-selected-name');
+      const sheet = document.getElementById('m-tool-sheet');
+      const sheetTitle = document.getElementById('m-sheet-title');
+      const sheetBody = document.getElementById('m-sheet-body');
+
+      function pushHistory() {
+        history.push(JSON.stringify({ elements, bg }));
+        if (history.length > 20) history.shift();
+        redoStack = [];
+      }
+
+      function render() {
+        artboard.style.background = bg;
+        container.innerHTML = '';
+        elements.forEach(el => {
+          if (el.visible === false) return;
+          const node = document.createElement('div');
+          node.style.position = 'absolute';
+          node.style.left = el.x + 'px';
+          node.style.top = el.y + 'px';
+          node.style.width = el.w + 'px';
+          node.style.height = el.h + 'px';
+          node.style.opacity = ((el.opacity ?? 100) / 100).toString();
+          node.style.touchAction = 'none';
+
+          if (el.type === 'shape') {
+            node.style.backgroundColor = el.fill;
+            node.style.borderRadius = el.radius + 'px';
+            if (el.strokeWidth && el.strokeStyle !== 'none') {
+              node.style.border = `${el.strokeWidth}px ${el.strokeStyle || 'solid'} ${el.strokeColor || '#171717'}`;
+            }
+          } else if (el.type === 'text') {
+            node.style.fontFamily = el.font;
+            node.style.fontSize = el.size + 'px';
+            node.style.color = el.color;
+            node.style.fontWeight = el.bold ? '700' : '400';
+            node.style.fontStyle = el.italic ? 'italic' : 'normal';
+            node.style.textDecoration = el.strike ? 'line-through' : (el.underline ? 'underline' : 'none');
+            node.style.textAlign = el.align || 'left';
+            node.style.letterSpacing = (el.letterSpacing || 0) + 'px';
+            node.style.lineHeight = (el.lineHeight || 1.2).toString();
+            node.textContent = el.text;
+          } else if (el.type === 'image') {
+            if (el.strokeWidth && el.strokeStyle !== 'none') {
+              node.style.border = `${el.strokeWidth}px ${el.strokeStyle || 'solid'} ${el.strokeColor || '#171717'}`;
+              node.style.borderRadius = (el.radius || 8) + 'px';
+              node.style.overflow = 'hidden';
+            }
+            const img = document.createElement('img');
+            img.src = el.src;
+            img.alt = el.name;
+            img.className = 'w-full h-full object-cover rounded pointer-events-none';
+            const sx = el.flipX ? -1 : 1;
+            const sy = el.flipY ? -1 : 1;
+            img.style.transform = `scale(${sx}, ${sy})`;
+            img.style.filter = `brightness(${el.brightness ?? 100}%) contrast(${el.contrast ?? 100}%) saturate(${el.saturate ?? 100}%) blur(${el.blur ?? 0}px)`;
+            if (el.bgRemoved) {
+              img.style.clipPath = 'inset(6% 12% 6% 12% round 16px)';
+              node.style.backgroundImage = 'linear-gradient(45deg, #EAE7E7 25%, transparent 25%), linear-gradient(-45deg, #EAE7E7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #EAE7E7 75%), linear-gradient(-45deg, transparent 75%, #EAE7E7 75%)';
+              node.style.backgroundSize = '12px 12px';
+              node.style.backgroundPosition = '0 0, 0 6px, 6px -6px, -6px 0';
+            }
+            node.appendChild(img);
+          }
+
+          if (el.id === selectedId) {
+            node.style.outline = '2px solid #7357E8';
+            node.style.outlineOffset = '2px';
+          }
+
+          let dragStart = null;
+          node.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            selectedId = el.id;
+            render();
+            if (el.locked) return;
+            dragStart = { px: e.clientX, py: e.clientY, ox: el.x, oy: el.y };
+            node.setPointerCapture(e.pointerId);
+          });
+          node.addEventListener('pointermove', (e) => {
+            if (!dragStart) return;
+            const dx = (e.clientX - dragStart.px) / zoom;
+            const dy = (e.clientY - dragStart.py) / zoom;
+            el.x = Math.round(dragStart.ox + dx);
+            el.y = Math.round(dragStart.oy + dy);
+            node.style.left = el.x + 'px';
+            node.style.top = el.y + 'px';
+          });
+          node.addEventListener('pointerup', () => {
+            if (dragStart) {
+              dragStart = null;
+              pushHistory();
+            }
+          });
+
+          container.appendChild(node);
+        });
+
+        const sel = elements.find(x => x.id === selectedId);
+        const editTextBtn = document.getElementById('m-edit-text-btn');
+        const formatBtn = document.getElementById('m-format-btn');
+        const removeBgBtn = document.getElementById('m-remove-bg-btn');
+        const adjustImgBtn = document.getElementById('m-adjust-img-btn');
+        const shapeStyleBtn = document.getElementById('m-shape-style-btn');
+        const strokeBtn = document.getElementById('m-stroke-btn');
+
+        if (sel) {
+          ctxBar.hidden = false;
+          selName.textContent = (sel.locked ? 'Locked: ' : 'Selected: ') + sel.name;
+          editTextBtn.hidden = sel.type !== 'text';
+          formatBtn.hidden = sel.type !== 'text';
+          removeBgBtn.hidden = sel.type !== 'image';
+          adjustImgBtn.hidden = sel.type !== 'image';
+          shapeStyleBtn.hidden = sel.type !== 'shape';
+          strokeBtn.hidden = sel.type === 'text';
+        } else {
+          ctxBar.hidden = true;
+        }
+      }
+
+      artboard.addEventListener('click', () => { selectedId = null; render(); });
+
+      document.getElementById('m-zoom-in').addEventListener('click', () => {
+        zoom = Math.min(1.25, +(zoom + 0.1).toFixed(2));
+        document.getElementById('m-artboard-wrap').style.transform = `scale(${zoom})`;
+        document.getElementById('m-zoom-label').textContent = Math.round(zoom * 100) + '%';
+      });
+      document.getElementById('m-zoom-out').addEventListener('click', () => {
+        zoom = Math.max(0.7, +(zoom - 0.1).toFixed(2));
+        document.getElementById('m-artboard-wrap').style.transform = `scale(${zoom})`;
+        document.getElementById('m-zoom-label').textContent = Math.round(zoom * 100) + '%';
+      });
+
+      document.getElementById('m-undo-btn').addEventListener('click', () => {
+        if (!history.length) return;
+        redoStack.push(JSON.stringify({ elements, bg }));
+        const prev = JSON.parse(history.pop());
+        elements = prev.elements;
+        bg = prev.bg;
+        render();
+      });
+      document.getElementById('m-redo-btn').addEventListener('click', () => {
+        if (!redoStack.length) return;
+        history.push(JSON.stringify({ elements, bg }));
+        const next = JSON.parse(redoStack.pop());
+        elements = next.elements;
+        bg = next.bg;
+        render();
+      });
+
+      // Full-Screen Text Editor
+      const teOverlay = document.getElementById('m-text-editor-overlay');
+      const teInput = document.getElementById('m-te-input');
+      const teSize = document.getElementById('m-te-size');
+      const teSizeVal = document.getElementById('m-te-size-val');
+      let teDraft = null;
+
+      function syncTePreview() {
+        if (!teDraft) return;
+        teInput.style.fontFamily = teDraft.font;
+        teInput.style.fontSize = Math.min(28, teDraft.size) + 'px';
+        teInput.style.fontWeight = teDraft.bold ? '700' : '400';
+        teInput.style.fontStyle = teDraft.italic ? 'italic' : 'normal';
+        teInput.style.textDecoration = teDraft.underline ? 'underline' : 'none';
+        teInput.style.textAlign = teDraft.align || 'left';
+        teInput.style.color = teDraft.color === '#FFFFFF' ? '#171717' : teDraft.color;
+        teSize.value = teDraft.size;
+        teSizeVal.textContent = teDraft.size + 'px';
+      }
+
+      document.getElementById('m-edit-text-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type !== 'text') return;
+        teDraft = { ...sel };
+        teInput.value = teDraft.text;
+        syncTePreview();
+        teOverlay.hidden = false;
+      });
+      document.getElementById('m-te-cancel').addEventListener('click', () => { teOverlay.hidden = true; });
+      document.getElementById('m-te-done').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (sel && teDraft) {
+          pushHistory();
+          Object.assign(sel, teDraft, { text: teInput.value });
+          render();
+        }
+        teOverlay.hidden = true;
+      });
+      document.querySelectorAll('.m-te-font-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (teDraft) { teDraft.font = btn.dataset.teFont; syncTePreview(); }
+      }));
+      document.getElementById('m-te-bold').addEventListener('click', () => { if (teDraft) { teDraft.bold = !teDraft.bold; syncTePreview(); } });
+      document.getElementById('m-te-italic').addEventListener('click', () => { if (teDraft) { teDraft.italic = !teDraft.italic; syncTePreview(); } });
+      document.getElementById('m-te-underline').addEventListener('click', () => { if (teDraft) { teDraft.underline = !teDraft.underline; syncTePreview(); } });
+      document.querySelectorAll('.m-te-align-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (teDraft) { teDraft.align = btn.dataset.teAlign; syncTePreview(); }
+      }));
+      teSize.addEventListener('input', () => { if (teDraft) { teDraft.size = +teSize.value; syncTePreview(); } });
+      document.querySelectorAll('.m-te-color-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (teDraft) { teDraft.color = btn.dataset.teColor; syncTePreview(); }
+      }));
+
+      // Background Remover Dialog
+      const bgrDialog = document.getElementById('m-bg-remover-dialog');
+      const bgrPreviewBox = document.getElementById('m-bgr-preview-box');
+      const bgrPreviewImg = document.getElementById('m-bgr-preview-img');
+      const bgrStatus = document.getElementById('m-bgr-status');
+      const bgrRun = document.getElementById('m-bgr-run');
+      const bgrApply = document.getElementById('m-bgr-apply');
+      const bgrRestore = document.getElementById('m-bgr-restore');
+      let bgrRemovedState = false;
+
+      function updateBgrPreview(showAfter) {
+        if (showAfter && bgrRemovedState) {
+          bgrPreviewBox.style.backgroundImage = 'linear-gradient(45deg, #EAE7E7 25%, transparent 25%), linear-gradient(-45deg, #EAE7E7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #EAE7E7 75%), linear-gradient(-45deg, transparent 75%, #EAE7E7 75%)';
+          bgrPreviewBox.style.backgroundSize = '16px 16px';
+          bgrPreviewBox.style.backgroundPosition = '0 0, 0 8px, 8px -8px, -8px 0';
+          bgrPreviewImg.style.clipPath = 'inset(6% 12% 6% 12% round 16px)';
+        } else {
+          bgrPreviewBox.style.backgroundImage = 'none';
+          bgrPreviewImg.style.clipPath = 'none';
+        }
+      }
+
+      document.getElementById('m-remove-bg-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type !== 'image') return;
+        bgrPreviewImg.src = sel.src;
+        bgrRemovedState = !!sel.bgRemoved;
+        bgrStatus.textContent = bgrRemovedState ? 'Background removed' : 'Ready';
+        bgrRun.hidden = bgrRemovedState;
+        bgrApply.hidden = !bgrRemovedState;
+        bgrRestore.hidden = !bgrRemovedState;
+        updateBgrPreview(true);
+        bgrDialog.showModal();
+      });
+      document.getElementById('m-close-bgr').addEventListener('click', () => bgrDialog.close());
+      document.getElementById('m-bgr-before').addEventListener('click', () => updateBgrPreview(false));
+      document.getElementById('m-bgr-after').addEventListener('click', () => updateBgrPreview(true));
+      bgrRun.addEventListener('click', () => {
+        bgrStatus.textContent = 'Isolating subject...';
+        bgrRun.disabled = true;
+        setTimeout(() => {
+          bgrRemovedState = true;
+          bgrRun.disabled = false;
+          bgrRun.hidden = true;
+          bgrApply.hidden = false;
+          bgrRestore.hidden = false;
+          bgrStatus.textContent = 'Background removed';
+          updateBgrPreview(true);
+        }, 350);
+      });
+      bgrApply.addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (sel && sel.type === 'image') {
+          pushHistory();
+          sel.bgRemoved = true;
+          render();
+        }
+        bgrDialog.close();
+      });
+      bgrRestore.addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (sel && sel.type === 'image') {
+          pushHistory();
+          sel.bgRemoved = false;
+          render();
+        }
+        bgrDialog.close();
+      });
+
+      // Image Adjustments Sheet
+      document.getElementById('m-adjust-img-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type !== 'image') return;
+        sheetTitle.textContent = 'Image Adjustments';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">Opacity <input type="range" id="m-adj-op" min="10" max="100" value="${sel.opacity ?? 100}" class="accent-accent-purple"></label>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">Brightness <input type="range" id="m-adj-br" min="50" max="150" value="${sel.brightness ?? 100}" class="accent-accent-purple"></label>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">Contrast <input type="range" id="m-adj-co" min="50" max="150" value="${sel.contrast ?? 100}" class="accent-accent-purple"></label>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">Saturation <input type="range" id="m-adj-sa" min="0" max="200" value="${sel.saturate ?? 100}" class="accent-accent-purple"></label>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="m-adj-fx" class="flex-1 py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Flip H</button>
+            <button type="button" id="m-adj-fy" class="flex-1 py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Flip V</button>
+            <button type="button" id="m-adj-reset" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Reset</button>
+          </div>
+        `;
+        document.getElementById('m-adj-op').oninput = (e) => { sel.opacity = +e.target.value; render(); };
+        document.getElementById('m-adj-br').oninput = (e) => { sel.brightness = +e.target.value; render(); };
+        document.getElementById('m-adj-co').oninput = (e) => { sel.contrast = +e.target.value; render(); };
+        document.getElementById('m-adj-sa').oninput = (e) => { sel.saturate = +e.target.value; render(); };
+        document.getElementById('m-adj-fx').onclick = () => { sel.flipX = !sel.flipX; render(); };
+        document.getElementById('m-adj-fy').onclick = () => { sel.flipY = !sel.flipY; render(); };
+        document.getElementById('m-adj-reset').onclick = () => {
+          sel.opacity = 100; sel.brightness = 100; sel.contrast = 100; sel.saturate = 100; sel.blur = 0; sel.flipX = false; sel.flipY = false;
+          render();
+          document.getElementById('m-adjust-img-btn').click();
+        };
+      });
+
+      // Shape Style Sheet
+      document.getElementById('m-shape-style-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type !== 'shape') return;
+        sheetTitle.textContent = 'Shape Style';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="flex items-center gap-gutter-sm">
+            ${brandSwatches.map(c => `<button type="button" data-sh-c="${c}" aria-label="Color ${c}" class="w-8 h-8 rounded-full border border-light-outline-variant" style="background:${c};"></button>`).join('')}
+          </div>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-md text-light-on-surface-variant">
+            <span>Corner Radius</span>
+            <input type="range" id="m-sh-rad" min="0" max="48" value="${sel.radius}" class="flex-1 accent-accent-purple">
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-md text-light-on-surface-variant">
+            <span>Opacity</span>
+            <input type="range" id="m-sh-op" min="10" max="100" value="${sel.opacity ?? 100}" class="flex-1 accent-accent-purple">
+          </label>
+        `;
+        sheetBody.querySelectorAll('[data-sh-c]').forEach(b => b.onclick = () => { pushHistory(); sel.fill = b.dataset.shC; render(); });
+        document.getElementById('m-sh-rad').oninput = (e) => { sel.radius = +e.target.value; render(); };
+        document.getElementById('m-sh-op').oninput = (e) => { sel.opacity = +e.target.value; render(); };
+      });
+
+      // Position Inspector Sheet
+      document.getElementById('m-pos-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel) return;
+        sheetTitle.textContent = 'Position';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" data-align="top" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_top</span><span>Top</span></button>
+            <button type="button" data-align="left" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_left</span><span>Left</span></button>
+            <button type="button" data-align="middle" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_center</span><span>Middle</span></button>
+            <button type="button" data-align="center" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_center</span><span>Center</span></button>
+            <button type="button" data-align="bottom" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_vertical_bottom</span><span>Bottom</span></button>
+            <button type="button" data-align="right" class="h-10 px-gutter-md rounded-lg border border-light-outline-variant flex items-center gap-gutter-sm font-label text-label-md text-light-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">align_horizontal_right</span><span>Right</span></button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" id="m-pos-fwd" class="h-9 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Bring Forward</button>
+            <button type="button" id="m-pos-bwd" class="h-9 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Send Backward</button>
+          </div>
+        `;
+        sheetBody.querySelectorAll('[data-align]').forEach(b => b.onclick = () => {
+          if (sel.locked) return;
+          pushHistory();
+          const a = b.dataset.align;
+          if (a === 'top') sel.y = 16;
+          if (a === 'middle') sel.y = Math.round((320 - sel.h) / 2);
+          if (a === 'bottom') sel.y = Math.max(0, 320 - sel.h - 16);
+          if (a === 'left') sel.x = 16;
+          if (a === 'center') sel.x = Math.round((320 - sel.w) / 2);
+          if (a === 'right') sel.x = Math.max(0, 320 - sel.w - 16);
+          render();
+        });
+        document.getElementById('m-pos-fwd').onclick = () => {
+          const i = elements.findIndex(x => x.id === sel.id);
+          if (i < elements.length - 1) { pushHistory(); elements.splice(i, 1); elements.splice(i + 1, 0, sel); render(); }
+        };
+        document.getElementById('m-pos-bwd').onclick = () => {
+          const i = elements.findIndex(x => x.id === sel.id);
+          if (i > 0) { pushHistory(); elements.splice(i, 1); elements.splice(i - 1, 0, sel); render(); }
+        };
+      });
+
+      // Nudge Inspector Sheet
+      let nudgeStep = 2;
+      document.getElementById('m-nudge-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel) return;
+        sheetTitle.textContent = 'Nudge';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span id="m-live-xy" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">X: ${sel.x} · Y: ${sel.y}</span>
+            <button type="button" id="m-step-toggle" class="px-gutter-sm py-0.5 rounded bg-light-surface-variant text-light-primary font-mono text-mono-sm">${nudgeStep}px</button>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            <button type="button" data-dx="-1" data-dy="0" aria-label="Nudge left" class="m-live-nudge h-11 rounded-lg border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></button>
+            <button type="button" data-dx="0" data-dy="-1" aria-label="Nudge up" class="m-live-nudge h-11 rounded-lg border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span></button>
+            <button type="button" data-dx="0" data-dy="1" aria-label="Nudge down" class="m-live-nudge h-11 rounded-lg border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span></button>
+            <button type="button" data-dx="1" data-dy="0" aria-label="Nudge right" class="m-live-nudge h-11 rounded-lg border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></button>
+          </div>
+        `;
+        document.getElementById('m-step-toggle').onclick = (e) => {
+          nudgeStep = nudgeStep === 2 ? 10 : 2;
+          e.target.textContent = nudgeStep + 'px';
+        };
+        sheetBody.querySelectorAll('.m-live-nudge').forEach(b => b.onclick = () => {
+          if (sel.locked) return;
+          pushHistory();
+          sel.x += parseInt(b.dataset.dx, 10) * nudgeStep;
+          sel.y += parseInt(b.dataset.dy, 10) * nudgeStep;
+          document.getElementById('m-live-xy').textContent = `X: ${sel.x} · Y: ${sel.y}`;
+          render();
+        });
+      });
+
+      // Transparency Inspector Sheet
+      document.getElementById('m-opacity-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel) return;
+        sheetTitle.textContent = 'Transparency';
+        sheet.hidden = false;
+        const cur = sel.opacity ?? 100;
+        sheetBody.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Opacity</span>
+            <span id="m-live-op-val" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${cur}%</span>
+          </div>
+          <input type="range" id="m-live-op" min="5" max="100" value="${cur}" class="w-full accent-accent-purple">
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            ${[25, 50, 75, 100].map(v => `<button type="button" data-opv="${v}" class="py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">${v}%</button>`).join('')}
+          </div>
+        `;
+        const opSlider = document.getElementById('m-live-op');
+        const opVal = document.getElementById('m-live-op-val');
+        opSlider.oninput = (e) => { sel.opacity = +e.target.value; opVal.textContent = sel.opacity + '%'; render(); };
+        sheetBody.querySelectorAll('[data-opv]').forEach(b => b.onclick = () => {
+          pushHistory(); sel.opacity = +b.dataset.opv; opSlider.value = sel.opacity; opVal.textContent = sel.opacity + '%'; render();
+        });
+      });
+
+      // Stroke Inspector Sheet
+      document.getElementById('m-stroke-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type === 'text') return;
+        sheetTitle.textContent = 'Stroke & Corners';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            <button type="button" data-st="none" class="h-10 rounded-lg border border-light-outline-variant font-label text-label-sm">None</button>
+            <button type="button" data-st="solid" class="h-10 rounded-lg border border-light-outline-variant font-label text-label-sm">Solid</button>
+            <button type="button" data-st="dashed" class="h-10 rounded-lg border border-light-outline-variant font-label text-label-sm">Dashed</button>
+            <button type="button" data-st="dotted" class="h-10 rounded-lg border border-light-outline-variant font-label text-label-sm">Dotted</button>
+          </div>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+            <span>Weight</span>
+            <input type="range" id="m-live-sw" min="0" max="12" value="${sel.strokeWidth || 0}" class="flex-1 accent-accent-purple">
+          </label>
+        `;
+        sheetBody.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+          pushHistory(); sel.strokeStyle = b.dataset.st; if (!sel.strokeWidth && b.dataset.st !== 'none') sel.strokeWidth = 2; render();
+        });
+        document.getElementById('m-live-sw').oninput = (e) => {
+          sel.strokeWidth = +e.target.value; if (!sel.strokeStyle || sel.strokeStyle === 'none') sel.strokeStyle = 'solid'; render();
+        };
+      });
+
+      // Format & Spacing Inspector Sheet
+      document.getElementById('m-format-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (!sel || sel.type !== 'text') return;
+        sheetTitle.textContent = 'Format & Spacing';
+        sheet.hidden = false;
+        sheetBody.innerHTML = `
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            <button type="button" id="m-fmt-b" class="h-10 rounded border border-light-outline-variant font-headline text-title-md">B</button>
+            <button type="button" id="m-fmt-i" class="h-10 rounded border border-light-outline-variant italic font-body text-title-md">I</button>
+            <button type="button" id="m-fmt-u" class="h-10 rounded border border-light-outline-variant underline font-label text-title-md">U</button>
+            <button type="button" id="m-fmt-s" class="h-10 rounded border border-light-outline-variant line-through font-label text-title-md">S</button>
+          </div>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+            <span>Size (${sel.size}px)</span>
+            <input type="range" id="m-fmt-sz" min="12" max="42" value="${sel.size}" class="flex-1 accent-accent-purple">
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+            <span>Letter</span>
+            <input type="range" id="m-fmt-ls" min="-2" max="10" value="${sel.letterSpacing || 0}" class="flex-1 accent-accent-purple">
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+            <span>Line</span>
+            <input type="range" id="m-fmt-lh" min="0.9" max="2.0" step="0.1" value="${sel.lineHeight || 1.2}" class="flex-1 accent-accent-purple">
+          </label>
+        `;
+        document.getElementById('m-fmt-b').onclick = () => { pushHistory(); sel.bold = !sel.bold; render(); };
+        document.getElementById('m-fmt-i').onclick = () => { pushHistory(); sel.italic = !sel.italic; render(); };
+        document.getElementById('m-fmt-u').onclick = () => { pushHistory(); sel.underline = !sel.underline; sel.strike = false; render(); };
+        document.getElementById('m-fmt-s').onclick = () => { pushHistory(); sel.strike = !sel.strike; sel.underline = false; render(); };
+        document.getElementById('m-fmt-sz').oninput = (e) => { sel.size = +e.target.value; render(); };
+        document.getElementById('m-fmt-ls').oninput = (e) => { sel.letterSpacing = +e.target.value; render(); };
+        document.getElementById('m-fmt-lh').oninput = (e) => { sel.lineHeight = +e.target.value; render(); };
+      });
+
+      document.getElementById('m-dup-btn').addEventListener('click', () => {
+        const sel = elements.find(x => x.id === selectedId);
+        if (sel) {
+          pushHistory();
+          const copy = { ...sel, id: 'me' + Date.now(), x: sel.x + 12, y: sel.y + 12, name: sel.name + ' Copy' };
+          elements.push(copy);
+          selectedId = copy.id;
+          render();
+        }
+      });
+      document.getElementById('m-del-btn').addEventListener('click', () => {
+        pushHistory();
+        elements = elements.filter(x => x.id !== selectedId);
+        selectedId = null;
+        render();
+      });
+
+      // Bottom Tool Bar Panels
+      document.querySelectorAll('.m-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.m-tool-btn').forEach(b => {
+            b.classList.remove('text-light-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('text-light-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+
+          const t = btn.dataset.mTool;
+          sheet.hidden = false;
+          if (t === 'text') {
+            sheetTitle.textContent = 'Text & Brand Fonts';
+            sheetBody.innerHTML = `
+              <div class="grid grid-cols-3 gap-gutter-xs">
+                <button type="button" id="m-add-h" class="py-gutter-sm px-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-headline text-label-md text-light-on-surface">Heading</button>
+                <button type="button" id="m-add-sh" class="py-gutter-sm px-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-title text-label-md text-light-on-surface">Subhead</button>
+                <button type="button" id="m-add-b" class="py-gutter-sm px-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface">Body</button>
+              </div>
+              <button type="button" id="m-add-pair" class="w-full py-gutter-xs px-gutter-md rounded bg-light-surface-variant font-label text-label-md text-light-primary text-left">Insert Brand Pairing: Space Grotesk + Geist</button>
+            `;
+            document.getElementById('m-add-h').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'text', name: 'Heading', x: 32, y: 110, w: 220, h: 34, text: 'New Heading', font: 'Space Grotesk', size: 22, color: '#171717', bold: true, visible: true, locked: false }); selectedId = id; render(); };
+            document.getElementById('m-add-sh').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'text', name: 'Subheading', x: 32, y: 148, w: 220, h: 28, text: 'Editorial Subhead', font: 'Geist', size: 16, color: '#171717', bold: true, visible: true, locked: false }); selectedId = id; render(); };
+            document.getElementById('m-add-b').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'text', name: 'Body', x: 32, y: 180, w: 220, h: 24, text: 'Tap Edit Text to customize', font: 'Geist', size: 14, color: '#484554', bold: false, visible: true, locked: false }); selectedId = id; render(); };
+            document.getElementById('m-add-pair').onclick = () => {
+              pushHistory();
+              const id1 = 'me' + Date.now();
+              const id2 = 'me' + (Date.now() + 1);
+              elements.push({ id: id1, type: 'text', name: 'Pairing Title', x: 24, y: 120, w: 250, h: 30, text: '2027 Collection', font: 'Space Grotesk', size: 22, color: '#171717', bold: true, visible: true, locked: false });
+              elements.push({ id: id2, type: 'text', name: 'Pairing Body', x: 24, y: 154, w: 250, h: 22, text: 'Minimalist studio essentials.', font: 'Geist', size: 14, color: '#484554', bold: false, visible: true, locked: false });
+              selectedId = id1;
+              render();
+            };
+          } else if (t === 'elements') {
+            sheetTitle.textContent = 'Elements & Shapes';
+            sheetBody.innerHTML = `
+              <div class="grid grid-cols-3 gap-gutter-xs">
+                <button type="button" id="m-add-sq" class="py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Square</button>
+                <button type="button" id="m-add-ci" class="py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Circle</button>
+                <button type="button" id="m-add-ln" class="py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Divider</button>
+              </div>
+            `;
+            document.getElementById('m-add-sq').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'shape', name: 'Square', x: 100, y: 100, w: 72, h: 72, fill: '#171717', radius: 8, opacity: 100, visible: true, locked: false }); selectedId = id; render(); };
+            document.getElementById('m-add-ci').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'shape', name: 'Circle', x: 120, y: 120, w: 72, h: 72, fill: '#7357E8', radius: 999, opacity: 100, visible: true, locked: false }); selectedId = id; render(); };
+            document.getElementById('m-add-ln').onclick = () => { pushHistory(); const id = 'me' + Date.now(); elements.push({ id, type: 'shape', name: 'Divider', x: 24, y: 160, w: 272, h: 3, fill: '#7357E8', radius: 2, opacity: 100, visible: true, locked: false }); selectedId = id; render(); };
+          } else if (t === 'uploads') {
+            sheetTitle.textContent = 'Uploads & Assets';
+            const imgs = ['https://lh3.googleusercontent.com/aida/ALJJyrDC7pmk5dwbL07wANlBTk-gSzA-iVSTRuwYOyv-XjPURjFpUTfXZSI7TZunduiEKbQ3SJJaTm9YZHocYukDWLQggPXG2ZWmmhFiT5sc5Qa0LUMY4_N036QAHhEvNwz7gR5Xfu10whxHKp_P-OqaJtrR6PZrGdyzlft_DnZgr2mBMDJELFesdbtVNolv-itbsqphLwtZ3iKLaUPPHMyYuZeYMv9TRavQYwuWxTkWt72B4E65yNJOjhd5mcApYQ', 'https://lh3.googleusercontent.com/aida/ALJJyrCHtxVUgYXbM9AULFX69i0lRoCyfOhup8jX-SS7JZVLNQY1-JtJa6VBjVqd23UOTmLeHD1gu5s9QK7RKStWAyJcrHD-Slws6TDSO-etx6S_sK0UaAf4k9DqsUoS-TiCLVqnCPO_hnHWRLI7fs7u-tE5ojaKzVXZpwgvAXosnwUXJdFk0CaNbivQk45HQ85H061cnuNo8pCvp9VxpUYz6rqJMCkqbQTSXCWKTrInytSCs9gebPNaFlLRa_f3gW7dwg', 'https://lh3.googleusercontent.com/aida/ALJJyrDmJk_10Ji8KpZqgrSkIVqesLcxF5DkygXWMHMRHl_O-_lobDywT9P7XY8OKxtwsNPltkI7G8eUWn2MQoYUVpa_OByuJzM9Hd0JeKoHTtOashdFkWGRnEyPv0JMiJBtuvIxUsmdE7O3Uew7tZ4lYRLj2ZQIjJ4MRTqmlhIpsTxdTbuORLzTQlIVzZaO8b34ud68aUi_E1P_XykAkg39LjrnI5divaz7m1VKFaretzDMTbTmFnZQJga7cKBG', 'https://lh3.googleusercontent.com/aida/ALJJyrDfSuVUxIuJ_4b1Jz3vHTUUIUIwSZYp0zr_sOGzlOIT8ShQXNH2YeVvVjG0QGMWcQJFvo2U8s-k6cXrJCA6_hTsfn4UtUbB2Nx63dMIgL1Cs5tjP6VNUD06S81_hdHawuwS6KNeL_uPTTSR62aHjQBt68_zptvyD7GlvQAPMBv1Avi1tqd1hCsJYBVEsbiXpNavhGWP72rq0aootkrjyzW6BNcNpD3P3w7hksjFoI670nIM8-H-I89vI923'];
+            sheetBody.innerHTML = `
+              <div class="grid grid-cols-4 gap-gutter-xs">
+                ${imgs.map((src, i) => `<button type="button" data-up-src="${src}" class="h-14 rounded border border-light-outline-variant overflow-hidden"><img src="${src}" alt="Upload ${i + 1}" class="w-full h-full object-cover"></button>`).join('')}
+              </div>
+            `;
+            sheetBody.querySelectorAll('[data-up-src]').forEach(b => b.onclick = () => {
+              pushHistory();
+              const id = 'me' + Date.now();
+              elements.push({ id, type: 'image', name: 'Uploaded Photo', x: 40, y: 80, w: 220, h: 150, src: b.dataset.upSrc, opacity: 100, brightness: 100, contrast: 100, saturate: 100, blur: 0, flipX: false, flipY: false, bgRemoved: false, visible: true, locked: false });
+              selectedId = id;
+              render();
+            });
+          } else if (t === 'background') {
+            sheetTitle.textContent = 'Canvas Background';
+            sheetBody.innerHTML = `
+              <div class="flex items-center gap-gutter-sm">
+                ${brandSwatches.map(c => `<button type="button" data-m-bg="${c}" aria-label="Background ${c}" class="w-9 h-9 rounded-full border border-light-outline-variant" style="background:${c};"></button>`).join('')}
+              </div>
+            `;
+            sheetBody.querySelectorAll('[data-m-bg]').forEach(b => b.onclick = () => { pushHistory(); bg = b.dataset.mBg; render(); });
+          } else if (t === 'layers') {
+            sheetTitle.textContent = 'Layers';
+            function renderLayers() {
+              sheetBody.innerHTML = elements.slice().reverse().map(e => `
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border ${e.id === selectedId ? 'border-accent-purple' : 'border-light-outline-variant'}">
+                  <button type="button" data-m-sel="${e.id}" class="flex-1 text-left font-label text-label-md text-light-on-surface truncate">${e.name}</button>
+                  <button type="button" data-m-vis="${e.id}" aria-label="Toggle visibility" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">${e.visible === false ? 'visibility_off' : 'visibility'}</span>
+                  </button>
+                  <button type="button" data-m-lock="${e.id}" aria-label="Toggle lock" class="w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">${e.locked ? 'lock' : 'lock_open'}</span>
+                  </button>
+                </div>
+              `).join('');
+              sheetBody.querySelectorAll('[data-m-sel]').forEach(b => b.onclick = () => { selectedId = b.dataset.mSel; render(); renderLayers(); });
+              sheetBody.querySelectorAll('[data-m-vis]').forEach(b => b.onclick = () => {
+                const item = elements.find(x => x.id === b.dataset.mVis);
+                if (item) { item.visible = item.visible === false; render(); renderLayers(); }
+              });
+              sheetBody.querySelectorAll('[data-m-lock]').forEach(b => b.onclick = () => {
+                const item = elements.find(x => x.id === b.dataset.mLock);
+                if (item) { item.locked = !item.locked; render(); renderLayers(); }
+              });
+            }
+            renderLayers();
+          }
+        });
+      });
+      document.getElementById('m-close-sheet').addEventListener('click', () => { sheet.hidden = true; });
+
+      const exp = document.getElementById('m-export-sheet');
+      document.getElementById('m-export-btn').addEventListener('click', () => { document.getElementById('m-export-done').hidden = true; exp.showModal(); });
+      document.getElementById('m-close-export').addEventListener('click', () => exp.close());
+      document.getElementById('m-download-now').addEventListener('click', () => { document.getElementById('m-export-done').hidden = false; });
+
+      // Share & Permissions Bottom Sheet
+      const mShare = document.getElementById('m-share-dialog');
+      document.getElementById('m-share-btn').addEventListener('click', () => mShare.showModal());
+      document.getElementById('m-close-share').addEventListener('click', () => mShare.close());
+      document.getElementById('m-share-invite').addEventListener('click', () => {
+        const inp = document.getElementById('m-share-email');
+        const email = inp.value.trim();
+        if (!email) return;
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm';
+        row.innerHTML = `<div class="flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm flex items-center justify-center">${email.slice(0, 2).toUpperCase()}</span><div><p class="font-label text-label-md text-light-on-surface">${email.split('@')[0]}</p><p class="font-label text-label-sm text-light-on-surface-variant">${email}</p></div></div><span class="font-label text-label-sm text-light-on-surface-variant">Can edit</span>`;
+        document.getElementById('m-share-members').appendChild(row);
+        inp.value = '';
+      });
+      document.getElementById('m-copy-link').addEventListener('click', () => {
+        const lbl = document.getElementById('m-copy-link-label');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy Link'; }, 1500);
+      });
+
+      // Resize Design Bottom Sheet
+      const mResize = document.getElementById('m-resize-dialog');
+      const mRw = document.getElementById('m-rw-input');
+      const mRh = document.getElementById('m-rh-input');
+      document.getElementById('m-resize-btn').addEventListener('click', () => mResize.showModal());
+      document.getElementById('m-close-resize').addEventListener('click', () => mResize.close());
+      document.querySelectorAll('.m-resize-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mRw.value = btn.dataset.mrw;
+          mRh.value = btn.dataset.mrh;
+          document.querySelectorAll('.m-resize-preset').forEach(b => {
+            b.className = b === btn
+              ? 'm-resize-preset px-gutter-md py-gutter-sm rounded-lg border border-accent-purple bg-light-surface-variant/30 flex items-center justify-between font-label text-label-md text-light-on-surface'
+              : 'm-resize-preset px-gutter-md py-gutter-sm rounded-lg border border-light-outline-variant flex items-center justify-between font-label text-label-md text-light-on-surface';
+          });
+        });
+      });
+      document.getElementById('m-apply-resize').addEventListener('click', () => {
+        const w = Math.max(100, parseInt(mRw.value, 10) || 1080);
+        const h = Math.max(100, parseInt(mRh.value, 10) || 1080);
+        const previewW = 300;
+        const previewH = Math.max(168, Math.min(380, Math.round(previewW * (h / w))));
+        artboard.style.width = previewW + 'px';
+        artboard.style.height = previewH + 'px';
+        document.getElementById('m-resize-label').textContent = `${w} × ${h} px`;
+        mResize.close();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
